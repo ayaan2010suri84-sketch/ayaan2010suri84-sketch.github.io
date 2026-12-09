@@ -50,7 +50,7 @@
 
   function markSection(hash) {
     for (const link of document.querySelectorAll("nav a")) {
-      if (link.hash === hash) link.setAttribute("aria-current", "location");
+      if (hash && link.hash === hash) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     }
   }

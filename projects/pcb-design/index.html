@@ -1,116 +1,39 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>My first PCB · Ayaan Suri</title>
-    <meta
-      name="description"
-      content="I’ve wired up several robots. Next I want to learn how to design a printed circuit board of my own, starting with something small enough to test on my desk."
-    />
-    <meta name="theme-color" content="#ffffff" />
-    <meta property="og:title" content="My first PCB · Ayaan Suri" />
-    <meta
-      property="og:description"
-      content="I’ve wired up several robots. Next I want to learn how to design a printed circuit board of my own, starting with something small enough to test on my desk."
-    />
-    <meta
-      property="og:image"
-      content="https://ayaan2010suri84-sketch.github.io/assets/profile-cover.png"
-    />
-    <link
-      rel="canonical"
-      href="https://ayaan2010suri84-sketch.github.io/projects/pcb-design/"
-    />
-    <link rel="icon" type="image/png" href="../../assets/mark.png" />
-    <link rel="stylesheet" href="../../style.css" />
-  </head>
-  <body id="home">
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="masthead">
-      <div class="wrap nav-inner">
-        <a class="brand" href="../../" aria-label="Ayaan Suri, homepage"
-          ><span class="monogram" aria-hidden="true">AS</span
-          ><span>Maker portfolio</span></a
-        >
-        <nav aria-label="Portfolio">
-          <a href="../../#projects" aria-current="page">Projects</a>
-          <a href="../../#robots">Robots</a>
-          <a href="../../#films">Videos</a>
-          <a href="../../#awards">Awards</a>
-          <a href="../../#about">About</a>
-        </nav>
-        <a class="git-link" href="https://github.com/ayaan2010suri84-sketch"
-          >GitHub <span class="out" aria-hidden="true">→</span></a
-        >
-      </div>
-    </header>
-    <main id="main" tabindex="-1">
-      <article class="case wrap">
-        <a href="../../#projects" class="back-link"
-          ><span aria-hidden="true">←</span> All projects</a
-        >
-        <header class="case-title">
-          <p class="eyebrow">
-            <span class="rule"></span>Planned build · Learning PCB design
-          </p>
-          <h1>My first PCB</h1>
-          <p class="case-lede">
-            I’ve wired up several robots. Next I want to learn how to design a
-            printed circuit board of my own, starting with something small
-            enough to test on my desk.
-          </p>
-        </header>
-        <div class="case-columns">
-          <div class="words">
-            <h2>Where the idea came from</h2>
-            <p>
-              On a small robot, moving one camera mount can change how the wires
-              reach the controller. I already work out where everything fits in
-              CAD. I want to learn how to do the same thing with the connections
-              on a printed circuit board.
-            </p>
-            <h2>A small first board</h2>
-            <p>
-              I’d start with a sensor connector board for one of my robots. I
-              want to draw the schematic, match each connector to its footprint
-              and route the traces myself.
-            </p>
-            <h2>Checking the fit</h2>
-            <p>
-              Before ordering a board, I’d print the layout on paper at actual
-              size and put the real connectors on top. I want to check the
-              spacing, the screw holes and whether I can unplug a sensor with
-              the chassis assembled.
-            </p>
-          </div>
-          <figure class="doc-photo workbench">
-            <img
-              src="../../assets/incheon-robot.webp"
-              alt="Close-up of the camera board and wiring on our 2026 Rescue Line robot."
-            />
-            <figcaption>
-              The camera and wiring on our 2026 robot. This is the kind of space
-              I’d like to design a board for.
-            </figcaption>
-          </figure>
-        </div>
-        <div class="next">
-          <a href="../flight-controller/"
-            >My custom flight controller idea
-            <span aria-hidden="true">→</span></a
-          >
-        </div>
-      </article>
-    </main>
-    <footer>
-      <div class="wrap footer-inner">
-        <a href="../../">Ayaan Suri</a>
-        <a href="https://github.com/ayaan2010suri84-sketch"
-          >GitHub <span class="out" aria-hidden="true">→</span></a
-        >
-        <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
-      </div>
-    </footer>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111e">
+  <meta name="description" content="I want to spend less time re-soldering loose wires. I’m starting with a small board for sensors that get swapped during testing.">
+  <meta property="og:image" content="https://ayaan2010suri84-sketch.github.io/assets/incheon-robot.webp">
+  <link rel="canonical" href="https://ayaan2010suri84-sketch.github.io/projects/pcb-design/">
+  <link rel="icon" href="../../assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="../../style.css">
+  <title>My first PCB · Ayaan Suri</title>
+  
+</head>
+<body id="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../" aria-label="Ayaan Suri, homepage"><span class="monogram" aria-hidden="true">AS</span>Ayaan Suri</a>
+      <nav aria-label="Portfolio"><a href="../../#projects" aria-current="page">Projects</a><a href="../../#robots">Robots</a><a href="../../#awards">Awards</a><a href="../../#films">Videos</a><a href="../../#about">About</a><a href="../../documents/">Archive</a></nav>
+      <a class="git-link" href="https://github.com/ayaan2010suri84-sketch">GitHub</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <article class="wrap case"><a class="back-link" href="../../#projects">All projects</a>
+ <header class="case-title"><p class="eyebrow">Planned build · Electronics</p><h1>My first PCB</h1><p class="case-lede">I want to spend less time re-soldering loose wires. I’m starting with a small board for sensors that get swapped during testing.</p></header>
+ <section class="engineering-note"><div class="copy"><h2>Why I want a PCB</h2><p>Soldering each wire takes time. When one comes loose, I have to find it in the chassis, make room for the iron and solder the joint again. I want to route the connections on a board and use plugs for parts I need to swap quickly.</p><p>I’ll start with a small sensor board. I want to draw the schematic, route the traces and check the connector footprints against the parts I already have before I order anything.</p></div></section><section class="engineering-note"><div class="copy"><h2>The board I’m studying</h2><p>Adafruit’s PCA9548 multiplexer shows how several Qwiic sockets fit on one board. I can compare the connections in the schematic with the parts and mounting holes on the actual PCB.</p></div></section><div class="plates"><figure class="plate paper"><div class="plate-frame"><a href="https://cdn-learn.adafruit.com/assets/assets/000/115/918/medium800/components_schem.png?1666014354"><img src="https://cdn-learn.adafruit.com/assets/assets/000/115/918/medium800/components_schem.png?1666014354" alt="Adafruit PCA9548 multiplexer schematic, showing power and eight I²C ports." loading="lazy"></a></div><figcaption>PCA9548 Qwiic multiplexer schematic. Liz Clark, Adafruit. <a href="https://learn.adafruit.com/assets/115918">Source and licence</a>.</figcaption></figure><figure class="plate contain"><div class="plate-frame"><a href="https://cdn-learn.adafruit.com/assets/assets/000/123/211/medium800/components_5626-06.jpg?1690985570"><img src="https://cdn-learn.adafruit.com/assets/assets/000/123/211/medium800/components_5626-06.jpg?1690985570" alt="The Adafruit PCA9548 board connected to multiple sensor boards with Qwiic cables." loading="lazy"></a></div><figcaption>The PCA9548 in a multiple-sensor setup. Liz Clark, Adafruit. <a href="https://learn.adafruit.com/assets/123211">Source and licence</a>.</figcaption></figure></div>
+ <div class="next"><a href="../flight-controller/">My custom flight controller plan</a></div></article>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <a href="../../">Ayaan Suri</a>
+      <a href="../../documents/">Papers and competition results</a>
+      <a href="https://github.com/ayaan2010suri84-sketch">GitHub</a>
+      <a href="#home">Back to top</a>
+    </div>
+  </footer>
+</body>
 </html>

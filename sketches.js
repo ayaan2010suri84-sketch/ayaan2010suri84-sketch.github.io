@@ -4,10 +4,10 @@
   const canvas = figure.querySelector("canvas");
   const ctx = canvas.getContext("2d");
   const inputs = Array.from(figure.querySelectorAll('input[type="range"]'));
-  const blue = "#1049ed";
+  const blue = "#173a5a";
   const white = "#ffffff";
   const black = "#080b11";
-  const lineBlue = "#9bbdff";
+  const lineBlue = "#9bccf1";
   ctx.scale(2, 2);
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
@@ -52,7 +52,7 @@
     ctx.clip();
     ctx.rotate(-roll * degrees);
     ctx.translate(0, pitch * 2.3);
-    block(-220, -245, 440, 245, "#346fff");
+    block(-220, -245, 440, 245, "#418ac1");
     line(
       [
         [-175, 0],

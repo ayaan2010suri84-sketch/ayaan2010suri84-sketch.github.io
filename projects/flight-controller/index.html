@@ -1,90 +1,30 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Custom flight controller · Ayaan Suri</title>
-    <meta
-      name="description"
-      content="I want to design my own flight controller. The first test I have in mind is to hold the board at a known angle and see how close its reading gets."
-    />
-    <meta name="theme-color" content="#ffffff" />
-    <meta property="og:title" content="Custom flight controller · Ayaan Suri" />
-    <meta
-      property="og:description"
-      content="I want to design my own flight controller. The first test I have in mind is to hold the board at a known angle and see how close its reading gets."
-    />
-    <meta
-      property="og:image"
-      content="https://ayaan2010suri84-sketch.github.io/assets/profile-cover.png"
-    />
-    <link
-      rel="canonical"
-      href="https://ayaan2010suri84-sketch.github.io/projects/flight-controller/"
-    />
-    <link rel="icon" type="image/png" href="../../assets/mark.png" />
-    <link rel="stylesheet" href="../../style.css" />
-    <script defer src="../../sketches.js"></script>
-  </head>
-  <body id="home">
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="masthead">
-      <div class="wrap nav-inner">
-        <a class="brand" href="../../" aria-label="Ayaan Suri, homepage"
-          ><span class="monogram" aria-hidden="true">AS</span
-          ><span>Maker portfolio</span></a
-        >
-        <nav aria-label="Portfolio">
-          <a href="../../#projects" aria-current="page">Projects</a>
-          <a href="../../#robots">Robots</a>
-          <a href="../../#films">Videos</a>
-          <a href="../../#awards">Awards</a>
-          <a href="../../#about">About</a>
-        </nav>
-        <a class="git-link" href="https://github.com/ayaan2010suri84-sketch"
-          >GitHub <span class="out" aria-hidden="true">→</span></a
-        >
-      </div>
-    </header>
-    <main id="main" tabindex="-1">
-      <article class="case wrap">
-        <a href="../../#projects" class="back-link"
-          ><span aria-hidden="true">←</span> All projects</a
-        >
-        <header class="case-title">
-          <p class="eyebrow">
-            <span class="rule"></span>Planned build · Electronics
-          </p>
-          <h1>Custom flight controller</h1>
-          <p class="case-lede">
-            I want to design my own flight controller. The first test I have in
-            mind is to hold the board at a known angle and see how close its
-            reading gets.
-          </p>
-        </header>
-        <div class="case-columns">
-          <div class="words">
-            <h2>Where I’d start</h2>
-            <p>
-              On our Rescue Line robot, I can watch the chassis tilt when it
-              reaches a ramp. With a flight controller, I want to see how
-              closely the sensor readings match the way I’m actually holding the
-              board.
-            </p>
-            <p>
-              I’d start with an accelerometer and a gyroscope on my desk. I’d
-              like to tilt the board forwards and sideways and have a horizon on
-              my laptop follow the movement.
-            </p>
-            <h2>What I’d check</h2>
-            <p>
-              If I put the board back on a flat table, does the horizon return
-              to level? If I leave it there, how much does the angle drift?
-              Those are the first two things I’d want to measure before
-              designing the PCB.
-            </p>
-          </div>
-          <figure class="concept-demo" data-demo="horizon" hidden>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111e">
+  <meta name="description" content="For my first flight controller, I’ll start by testing how accurately I can measure the board’s tilt.">
+  <meta property="og:image" content="https://ayaan2010suri84-sketch.github.io/assets/incheon-robot.webp">
+  <link rel="canonical" href="https://ayaan2010suri84-sketch.github.io/projects/flight-controller/">
+  <link rel="icon" href="../../assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="../../style.css">
+  <title>Custom flight controller · Ayaan Suri</title>
+  <script src="../../sketches.js" defer></script>
+</head>
+<body id="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../" aria-label="Ayaan Suri, homepage"><span class="monogram" aria-hidden="true">AS</span>Ayaan Suri</a>
+      <nav aria-label="Portfolio"><a href="../../#projects" aria-current="page">Projects</a><a href="../../#robots">Robots</a><a href="../../#awards">Awards</a><a href="../../#films">Videos</a><a href="../../#about">About</a><a href="../../documents/">Archive</a></nav>
+      <a class="git-link" href="https://github.com/ayaan2010suri84-sketch">GitHub</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <article class="wrap case"><a class="back-link" href="../../#projects">All projects</a>
+ <header class="case-title"><p class="eyebrow">Planned build · Electronics</p><h1>Custom flight controller</h1><p class="case-lede">For my first flight controller, I’ll start by testing how accurately I can measure the board’s tilt.</p></header>
+ <section class="engineering-note case-columns"><div class="copy"><h2>A bench test for pitch and roll</h2><p>I’ll tilt an inertial sensor at a few known angles and compare its readings with the actual angle. Then I’ll leave it flat for a while to see whether the estimate drifts. I’d like to plot what the sensor reports before I put it on a PCB of my own.</p></div><figure class="concept-demo" data-demo="horizon" hidden>
             <canvas
               width="1000"
               height="620"
@@ -116,23 +56,16 @@
               />
               <output for="roll">-18°</output>
             </div>
-          </figure>
-        </div>
-        <div class="next">
-          <a href="../pcb-design/"
-            >How I plan to learn PCB design <span aria-hidden="true">→</span></a
-          >
-        </div>
-      </article>
-    </main>
-    <footer>
-      <div class="wrap footer-inner">
-        <a href="../../">Ayaan Suri</a>
-        <a href="https://github.com/ayaan2010suri84-sketch"
-          >GitHub <span class="out" aria-hidden="true">→</span></a
-        >
-        <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
-      </div>
-    </footer>
-  </body>
+          </figure></section><section class="engineering-note"><div class="copy"><h2>The sensors I’m looking at</h2><p>The LSM6DSOX gives me acceleration and rotation data. The BNO085 can report an orientation estimate using its onboard sensor fusion. I want to use them to compare how I get pitch and roll on the bench.</p></div></section><div class="plates"><figure class="plate contain"><div class="plate-frame"><a href="https://cdn-learn.adafruit.com/assets/assets/000/085/936/medium800/sensors_ISO_crop.jpg?1576649039"><img src="https://cdn-learn.adafruit.com/assets/assets/000/085/936/medium800/sensors_ISO_crop.jpg?1576649039" alt="Adafruit LSM6DSOX accelerometer and gyroscope breakout board." loading="lazy"></a></div><figcaption>Adafruit LSM6DSOX accelerometer and gyroscope. Bryan Siepert, Adafruit. <a href="https://learn.adafruit.com/assets/85936">Source and licence</a>.</figcaption></figure><figure class="plate contain"><div class="plate-frame"><a href="https://cdn-learn.adafruit.com/assets/assets/000/095/533/medium800/sensors__editiso.png?1602263520"><img src="https://cdn-learn.adafruit.com/assets/assets/000/095/533/medium800/sensors__editiso.png?1602263520" alt="Adafruit BNO085 orientation sensor board." loading="lazy"></a></div><figcaption>Adafruit BNO085 orientation sensor. Bryan Siepert, Adafruit. <a href="https://learn.adafruit.com/assets/95533">Source and licence</a>.</figcaption></figure></div>
+ <div class="next"><a href="../pcb-design/">How I’m learning to lay out a PCB</a></div></article>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <a href="../../">Ayaan Suri</a>
+      <a href="../../documents/">Papers and competition results</a>
+      <a href="https://github.com/ayaan2010suri84-sketch">GitHub</a>
+      <a href="#home">Back to top</a>
+    </div>
+  </footer>
+</body>
 </html>
