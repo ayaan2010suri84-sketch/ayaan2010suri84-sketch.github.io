@@ -44,18 +44,19 @@ main:focus { outline: 0; }
 .nav-row nav a:hover, .nav-row nav a[aria-current], .github:hover { color: var(--blue); }
 .nav-row nav a[aria-current] { text-decoration: underline; }
 .github { justify-self: end; }
-.hero { background: linear-gradient(180deg, #fcfcfe 55%, #edf1f7 100%); border-bottom: 1px solid var(--rule); }
-.hero-copy { text-align: center; padding: clamp(3.8rem, 6.6vw, 6rem) 1.1rem clamp(2rem, 3.6vw, 3.3rem); }
-.hero h1 { font-size: clamp(4.35rem, 9.7vw, 8.25rem); font-weight: 740; letter-spacing: -.075em; }
-.hero-copy p { margin: .6rem auto 0; font-size: clamp(1.16rem, 2.15vw, 1.72rem); line-height: 1.3; letter-spacing: -.035em; text-wrap: balance; }
+.hero { background: #f0f3f7; border-bottom: 1px solid var(--rule); }
+.hero-layout { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5.5vw, 5.25rem); padding-block: clamp(2.7rem, 5.5vw, 5.15rem); }
+.hero h1 { font-size: clamp(3.55rem, 6.8vw, 6.7rem); font-weight: 740; letter-spacing: -.075em; text-wrap: initial; }
+.hero-copy p { margin-top: .72rem; max-width: 34rem; font-size: clamp(1.15rem, 2.35vw, 1.65rem); line-height: 1.32; letter-spacing: -.035em; }
+.hero-copy .hero-school { color: var(--muted); margin-top: .85rem; font-size: .98rem; letter-spacing: 0; }
+.hero-copy .actions { justify-content: flex-start; }
 .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .65rem; margin-top: 1.35rem; }
 .button { display: inline-flex; align-items: center; min-height: 2.8rem; padding: .58rem 1.25rem; border: 1px solid transparent; border-radius: 2rem; font-size: .95rem; font-weight: 640; text-decoration: none; }
 .primary { color: white; background: var(--button); }
 .primary:hover { background: #084f98; }
 .secondary { color: var(--blue); border-color: #aaccec; }
 .secondary:hover { background: #e8f2ff; border-color: var(--blue); }
-.hero-product { width: min(91%, 63rem); padding-bottom: 1.25rem; }
-.hero-product img { width: 100%; height: clamp(17rem, 39vw, 33rem); object-fit: cover; object-position: 50% 56%; border-radius: 1.35rem; background: var(--white); }
+.hero-product img { width: 100%; height: auto; border-radius: 1.35rem; background: var(--white); }
 .hero-product figcaption { display: flex; justify-content: space-between; gap: .5rem 1rem; align-items: baseline; margin: .68rem .15rem 0; color: var(--muted); font-size: .91rem; }
 .hero-product figcaption a { color: var(--ink); text-decoration: none; font-weight: 675; }
 .hero-product figcaption a:hover { color: var(--blue); }
@@ -73,8 +74,8 @@ main:focus { outline: 0; }
 .card-image img { width: 100%; height: 100%; object-fit: cover; }
 .project-card.system-override { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; background: #e8eff8; }
 .system-override .card-copy { padding-inline: 2rem; }
-.system-override .card-image { height: 100%; }
-.system-override .card-image img { object-position: 50% 52%; }
+.system-override .card-image { height: 100%; background: #414d5d; }
+.system-override .card-image img { object-fit: contain; }
 .quadrex { background: #f0f0f2; }
 .quadrex .card-image img { object-position: 50% 47%; }
 .liftease { background: #eaf3fa; }
@@ -144,7 +145,11 @@ footer { background: var(--grey); border-top: 1px solid var(--rule); }
   .nav-row .brand { margin-right: auto; }
   .nav-row nav { order: 3; width: 100%; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .26rem .68rem; padding: .35rem 0 .54rem; }
   .hero-product figcaption { flex-wrap: wrap; justify-content: flex-start; gap: .1rem .65rem; font-size: .83rem; }
-  .hero-product img { object-position: 50% 55%; border-radius: .92rem; }
+  .hero-layout { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; max-width: 32rem; }
+  .hero-copy { text-align: center; }
+  .hero-copy p { margin-inline: auto; }
+  .hero-copy .actions { justify-content: center; }
+  .hero-product img { border-radius: .92rem; }
   .hero h1 { font-size: clamp(3.15rem, 12.5vw, 5.5rem); }
   .project-card.system-override { display: flex; }
   .system-override .card-image { height: auto; width: 100%; }
@@ -156,7 +161,6 @@ footer { background: var(--grey); border-top: 1px solid var(--rule); }
 @media (max-width: 510px) {
   .wrap { width: calc(100% - 2rem); }
   .nav-row nav a, .github { font-size: .81rem; }
-  .hero-copy { padding-top: 3.05rem; }
   .actions { gap: .43rem; }
   .button { padding: .52rem .82rem; font-size: .87rem; }
   .project-grid, .media-pair { grid-template-columns: 1fr; }
