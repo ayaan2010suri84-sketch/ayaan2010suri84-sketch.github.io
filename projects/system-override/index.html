@@ -3,37 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08111e">
-  <meta name="description" content="I captain Team System Override and lead hardware, electronics and CAD. In 2026 we took a robot we’d designed from scratch to Incheon.">
+  <meta name="theme-color" content="#fafafc">
+  <meta name="description" content="School robotics team founded in October 2024.">
+  <meta property="og:title" content="System Override">
   <meta property="og:image" content="https://ayaan2010suri84-sketch.github.io/assets/incheon-robot.webp">
   <link rel="canonical" href="https://ayaan2010suri84-sketch.github.io/projects/system-override/">
-  <link rel="icon" href="../../assets/mark.png" type="image/png">
   <link rel="stylesheet" href="../../style.css">
-  <title>System Override · Ayaan Suri</title>
   
+  <title>System Override · Ayaan Suri</title>
 </head>
-<body id="home">
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
-    <div class="wrap nav-inner">
-      <a class="brand" href="../../" aria-label="Ayaan Suri, homepage"><span class="monogram" aria-hidden="true">AS</span>Ayaan Suri</a>
-      <nav aria-label="Portfolio"><a href="../../#projects" aria-current="page">Projects</a><a href="../../#robots">Robots</a><a href="../../#awards">Awards</a><a href="../../#films">Videos</a><a href="../../#about">About</a><a href="../../documents/">Archive</a></nav>
-      <a class="git-link" href="https://github.com/ayaan2010suri84-sketch">GitHub</a>
+    <div class="nav-row wrap">
+      <a class="brand" href="../../">Ayaan Suri</a>
+      <nav aria-label="Portfolio"><a href="../../#projects" aria-current="page">Projects</a><a href="../../#awards">Competition record</a><a href="../../#robots">Robots</a><a href="../../documents/">Archive</a></nav>
+      <a class="github" href="https://github.com/ayaan2010suri84-sketch">GitHub</a>
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <article class="wrap case"><a class="back-link" href="../../#projects">All projects</a>
- <header class="case-title"><p class="eyebrow">RoboCupJunior · Rescue Line</p><h1>System Override</h1><p class="case-lede">I captain Team System Override and lead hardware, electronics and CAD. In 2026 we took a robot we’d designed from scratch to Incheon.</p></header>
- <dl class="case-facts"><div><dt>My role</dt><dd>Captain · Hardware, electronics and CAD</dd></div><div><dt>2026 robot</dt><dd>17 × 17 × 17 cm · About 1.6 kg</dd></div><div><dt>Incheon</dt><dd>1st · SuperTeam Challenge</dd></div></dl><section class="engineering-note case-columns"><div class="copy"><h2>Four years to qualify</h2><p>We qualified in January 2026. At the world championship in Incheon, we teamed up with Croatia’s NLO Rescue CRO Team and won first place in the SuperTeam Challenge.</p><p>Before our run, we worked out what each robot would do so they could finish the same task together. Seeing both robots do what we’d planned was my favourite part of the event.</p><p><a href="https://rescue.rcj.cloud/events/2026/RoboCup2026/award">Official SuperTeam results</a></p></div><figure class="plate "><div class="plate-frame"><a href="../../assets/incheon-robot.webp"><img src="../../assets/incheon-robot.webp" alt="System Override’s 2026 robot, with its cameras, front pickup mechanism and custom wheels." loading="lazy"></a></div><figcaption>Our 2026 robot from the front.</figcaption></figure></section><section class="engineering-note case-columns" id="my-role"><div class="copy"><h2>What I designed and built</h2><p>This was our first fully open-source robot. I made the Fusion 360 models for the base plates, wheel guards, camera and motor mounts and claw parts. I printed those parts and wired the controllers, sensors and motors. Fitting all of it in a 17 cm cube took six versions of the base.</p><p>We moved the downward-facing camera to the middle so it could stay over the line through turns. The other OpenMV searched for rescue balls, and the Pico 2 W read the distance, colour and orientation sensors. I collected and labelled training images and trained the rescue-ball detector in Edge Impulse. Tanash led the programming.</p></div><figure class="plate contain"><div class="plate-frame"><a href="../../assets/cad-2026.webp"><img src="../../assets/cad-2026.webp" alt="Fusion 360 model showing the chassis, upper frame and wheels." loading="lazy"></a></div><figcaption>The Fusion 360 assembly of the 2026 robot.</figcaption></figure></section><section class="engineering-note case-columns" id="wheels"><div class="copy"><h2>Casting the silicone tyres</h2><p>I taught myself how to cast the tyres using two-piece moulds I could print at home. The soft silicone gripped well, but the treads tore within days. The harder silicone lasted longer and slipped more. We tried 12 wheel designs and tested different treads over ramps and speed bumps. In the photo, A1 went on the front and A3 went on the back.</p></div><figure class="plate contain"><div class="plate-frame"><a href="../../assets/tread-tests.webp"><img src="../../assets/tread-tests.webp" alt="Twelve pairs of tyres and other wheel designs arranged by test number." loading="lazy"></a></div><figcaption>Our wheel tests. A1 and A3 are in the first column.</figcaption></figure></section><section class="engineering-note case-columns"><div class="copy"><h2>Making room in our 2025 EV3 build</h2><p>We used the EV3 to drive the tracks and added Arduino boards so we could connect more sensors. I worked on the hardware, electronics and 3D-printed parts. With the EV3 casing open, we could fit more of the electronics inside the chassis and reach the buttons from outside.</p><p>Our team won Best Team Description Paper at RoboCup Asia-Pacific in Abu Dhabi. I contributed the hardware, electronics, 3D modelling and documentation.</p><p><a href="https://2025.robocupap.org/wp-content/2025/Results/3.%20RCAP2025_Award_Junior_Rescue.pdf#page=2">Abu Dhabi award results</a></p></div><figure class="plate "><div class="plate-frame"><a href="../../assets/robot-2025.webp"><img src="../../assets/robot-2025.webp" alt="Our EV3-based robot on the competition course." loading="lazy"></a></div><figcaption>Our 2025 EV3-based Rescue Line robot.</figcaption></figure></section><section class="engineering-note"><div class="copy"><h2>Team documents</h2><ul class="references"><li><a href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#doc-tdp_pdf_optional">2026 technical paper</a></li><li><a href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#doc-poster">2026 team poster</a></li><li><a href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/">Bill of materials and source code</a></li></ul></div></section><p class="thanks">I’m grateful to my mentors, my school and the school alumni who helped us throughout our robotics journey. They shared what they’d learned from building their own robots and gave us the space to keep testing ours.
-</p>
- <div class="next"><a href="../next-build/">What I’m changing on the next robot</a></div></article>
+<article class="case wrap">
+  <a class="return" href="../../#projects">All projects</a>
+  <header class="case-heading">
+    <h1>System Override</h1><p class="case-summary">School robotics team founded in October 2024.</p>
+    <p class="case-intro">We build autonomous robots for RoboCupJunior Rescue Line.</p>
+  </header>
+  <figure class="media feature">
+  <div class="image-frame"><img src="../../assets/incheon-robot.webp" alt="The 2026 System Override robot with its front claws and silicone tyres." loading="lazy"></div>
+  <figcaption>Our 2026 RoboCupJunior Rescue Line robot.</figcaption>
+</figure>
+<div class="case-role"><strong>My role</strong><p>Team lead for the 2026 Incheon build. I led hardware, electronics and CAD, designed the silicone wheels, and trained the detection model with the team. Tanash led programming.</p></div>
+<section class="article-section split">
+  <div class="copy"><h2>2025 · The EV3 robot</h2><p>The Singapore Open team paper describes a tracked EV3 build with Arduino for additional sensors and an OpenMV camera for the evacuation area. We later documented that generation in the team paper that won Best Team Description Paper at RoboCup Asia-Pacific in Abu Dhabi.</p><ul class="resources"><li><a href="https://2025.robocupap.org/wp-content/2025/Results/3.%20RCAP2025_Award_Junior_Rescue.pdf#page=2">Abu Dhabi award results</a></li></ul></div>
+  <figure class="media ">
+  <div class="image-frame"><img src="../../assets/robot-2025.webp" alt="System Override’s tracked EV3 robot beside the course." loading="lazy"></div>
+  <figcaption>The 2025 EV3-based build.</figcaption>
+</figure>
+</section>
+<section class="article-section split">
+  <div class="copy"><h2>2026 · The Incheon robot</h2><p>The two OpenMV cameras have different jobs. The downward-facing camera follows the line, while the front camera searches for rescue balls and evacuation zones. The Raspberry Pi Pico 2 W reads the distance, colour and orientation sensors.</p><p>For the front camera, our team trained a FOMO detection model in Edge Impulse on more than 2,000 labelled images, as reported in the Incheon team paper.</p><ul class="resources"><li><a href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#doc-tdp_pdf_optional">Incheon Team Description Paper</a></li><li><a href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#doc-poster">Incheon poster</a></li></ul></div>
+  <figure class="media contain">
+  <div class="image-frame"><img src="../../assets/cad-2026.webp" alt="Fusion 360 view of the 2026 robot’s two-plate chassis, wheels and top handle." loading="lazy"></div>
+  <figcaption>The chassis in Fusion 360.</figcaption>
+</figure>
+</section>
+<section class="article-section split" id="wheels">
+  <div class="copy"><h2>How we made the wheels</h2><p>We cast the tyres in two-piece PLA moulds. The softer silicone gripped well but wore out quickly. The harder silicone lasted longer but lost grip. After testing mixes and tread shapes on ramps and speed bumps, we used the A1 design on the front and the A3 design on the rear.</p></div>
+  <figure class="media contain">
+  <div class="image-frame"><img src="../../assets/tread-tests.webp" alt="The test wheels arranged by tread pattern and labelled with letters and numbers." loading="lazy"></div>
+  <figcaption>Wheel tests from the Incheon team paper.</figcaption>
+</figure>
+</section>
+<section class="article-section">
+  <div class="copy"><h2>The result in Incheon</h2><p>We qualified for the RoboCup world championship in January 2026. In Incheon we won the SuperTeam Challenge with Croatia’s NLO Rescue CRO Team and placed 15th in the separate Rescue Line results.</p><ul class="resources"><li><a href="https://rescue.rcj.cloud/events/2026/RoboCup2026/award">SuperTeam results</a></li><li><a href="../../documents/">Robots and team papers</a></li></ul></div>
+  
+</section>
+</article>
   </main>
   <footer>
-    <div class="wrap footer-inner">
-      <a href="../../">Ayaan Suri</a>
-      <a href="../../documents/">Papers and competition results</a>
+    <div class="wrap footer-row">
+      <a class="brand" href="../../">Ayaan Suri</a>
+      <a href="../../#about">About</a>
+      <a href="../../documents/">Team documents</a>
       <a href="https://github.com/ayaan2010suri84-sketch">GitHub</a>
-      <a href="#home">Back to top</a>
+      <a href="#top">Back to top</a>
     </div>
   </footer>
 </body>

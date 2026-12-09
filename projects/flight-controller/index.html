@@ -3,68 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08111e">
-  <meta name="description" content="For my first flight controller, I’ll start by testing how accurately I can measure the board’s tilt.">
+  <meta name="theme-color" content="#fafafc">
+  <meta name="description" content="In development">
+  <meta property="og:title" content="Custom flight controller">
   <meta property="og:image" content="https://ayaan2010suri84-sketch.github.io/assets/incheon-robot.webp">
   <link rel="canonical" href="https://ayaan2010suri84-sketch.github.io/projects/flight-controller/">
-  <link rel="icon" href="../../assets/mark.png" type="image/png">
   <link rel="stylesheet" href="../../style.css">
+  
   <title>Custom flight controller · Ayaan Suri</title>
-  <script src="../../sketches.js" defer></script>
 </head>
-<body id="home">
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
-    <div class="wrap nav-inner">
-      <a class="brand" href="../../" aria-label="Ayaan Suri, homepage"><span class="monogram" aria-hidden="true">AS</span>Ayaan Suri</a>
-      <nav aria-label="Portfolio"><a href="../../#projects" aria-current="page">Projects</a><a href="../../#robots">Robots</a><a href="../../#awards">Awards</a><a href="../../#films">Videos</a><a href="../../#about">About</a><a href="../../documents/">Archive</a></nav>
-      <a class="git-link" href="https://github.com/ayaan2010suri84-sketch">GitHub</a>
+    <div class="nav-row wrap">
+      <a class="brand" href="../../">Ayaan Suri</a>
+      <nav aria-label="Portfolio"><a href="../../#projects" aria-current="page">Projects</a><a href="../../#awards">Competition record</a><a href="../../#robots">Robots</a><a href="../../documents/">Archive</a></nav>
+      <a class="github" href="https://github.com/ayaan2010suri84-sketch">GitHub</a>
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <article class="wrap case"><a class="back-link" href="../../#projects">All projects</a>
- <header class="case-title"><p class="eyebrow">Planned build · Electronics</p><h1>Custom flight controller</h1><p class="case-lede">For my first flight controller, I’ll start by testing how accurately I can measure the board’s tilt.</p></header>
- <section class="engineering-note case-columns"><div class="copy"><h2>A bench test for pitch and roll</h2><p>I’ll tilt an inertial sensor at a few known angles and compare its readings with the actual angle. Then I’ll leave it flat for a while to see whether the estimate drifts. I’d like to plot what the sensor reports before I put it on a PCB of my own.</p></div><figure class="concept-demo" data-demo="horizon" hidden>
-            <canvas
-              width="1000"
-              height="620"
-              role="img"
-              aria-label="Illustration of an artificial horizon driven by the pitch and roll sliders."
-            ></canvas>
-            <figcaption>
-              The display I’d like to build. Try changing pitch and roll with
-              the sliders.
-            </figcaption>
-            <div class="controls">
-              <label for="pitch">Pitch</label>
-              <input
-                type="range"
-                id="pitch"
-                min="-30"
-                max="30"
-                value="8"
-                data-unit="°"
-              />
-              <output for="pitch">8°</output><label for="roll">Roll</label>
-              <input
-                type="range"
-                id="roll"
-                min="-45"
-                max="45"
-                value="-18"
-                data-unit="°"
-              />
-              <output for="roll">-18°</output>
-            </div>
-          </figure></section><section class="engineering-note"><div class="copy"><h2>The sensors I’m looking at</h2><p>The LSM6DSOX gives me acceleration and rotation data. The BNO085 can report an orientation estimate using its onboard sensor fusion. I want to use them to compare how I get pitch and roll on the bench.</p></div></section><div class="plates"><figure class="plate contain"><div class="plate-frame"><a href="https://cdn-learn.adafruit.com/assets/assets/000/085/936/medium800/sensors_ISO_crop.jpg?1576649039"><img src="https://cdn-learn.adafruit.com/assets/assets/000/085/936/medium800/sensors_ISO_crop.jpg?1576649039" alt="Adafruit LSM6DSOX accelerometer and gyroscope breakout board." loading="lazy"></a></div><figcaption>Adafruit LSM6DSOX accelerometer and gyroscope. Bryan Siepert, Adafruit. <a href="https://learn.adafruit.com/assets/85936">Source and licence</a>.</figcaption></figure><figure class="plate contain"><div class="plate-frame"><a href="https://cdn-learn.adafruit.com/assets/assets/000/095/533/medium800/sensors__editiso.png?1602263520"><img src="https://cdn-learn.adafruit.com/assets/assets/000/095/533/medium800/sensors__editiso.png?1602263520" alt="Adafruit BNO085 orientation sensor board." loading="lazy"></a></div><figcaption>Adafruit BNO085 orientation sensor. Bryan Siepert, Adafruit. <a href="https://learn.adafruit.com/assets/95533">Source and licence</a>.</figcaption></figure></div>
- <div class="next"><a href="../pcb-design/">How I’m learning to lay out a PCB</a></div></article>
+<article class="case wrap">
+  <a class="return" href="../../#projects">All projects</a>
+  <header class="case-heading">
+    <h1>Custom flight controller</h1><p class="case-summary">In development</p>
+    <p class="case-intro">I’ll start with a bench test to see how accurately a motion sensor measures the board’s tilt.</p>
+  </header>
+  <section class="article-section">
+  <div class="copy"><h2>The first test</h2><p>I want to compare readings at known angles and see how much they drift when the board stays flat. I’m looking at the LSM6DSOX for acceleration and rotation data and the BNO085 for an orientation estimate.</p></div>
+  
+</section><div class="media-pair"><figure class="media contain">
+  <div class="image-frame"><img src="https://cdn-learn.adafruit.com/assets/assets/000/085/936/medium800/sensors_ISO_crop.jpg?1576649039" alt="Adafruit LSM6DSOX sensor board." loading="lazy"></div>
+  <figcaption>LSM6DSOX by Bryan Siepert, Adafruit. <a href="https://learn.adafruit.com/assets/85936">Source and licence</a>.</figcaption>
+</figure><figure class="media contain">
+  <div class="image-frame"><img src="https://cdn-learn.adafruit.com/assets/assets/000/095/533/medium800/sensors__editiso.png?1602263520" alt="Adafruit BNO085 orientation sensor board." loading="lazy"></div>
+  <figcaption>BNO085 by Bryan Siepert, Adafruit. <a href="https://learn.adafruit.com/assets/95533">Source and licence</a>.</figcaption>
+</figure></div>
+</article>
   </main>
   <footer>
-    <div class="wrap footer-inner">
-      <a href="../../">Ayaan Suri</a>
-      <a href="../../documents/">Papers and competition results</a>
+    <div class="wrap footer-row">
+      <a class="brand" href="../../">Ayaan Suri</a>
+      <a href="../../#about">About</a>
+      <a href="../../documents/">Team documents</a>
       <a href="https://github.com/ayaan2010suri84-sketch">GitHub</a>
-      <a href="#home">Back to top</a>
+      <a href="#top">Back to top</a>
     </div>
   </footer>
 </body>

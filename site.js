@@ -1,119 +1,62 @@
 (() => {
-  // Keep project links from the first version of the site working.
-  const legacyPages = new Map([
-    ["#project-system-override", "system-override"],
-    ["#project-liftease", "liftease"],
-    ["#project-quadrex", "quadrex"],
-    ["#project-rc-car", "rc-car"],
-    ["#project-next-build", "next-build"],
+  const tabs = Array.from(document.querySelectorAll("[data-year-tab]"));
+  const panels = Array.from(document.querySelectorAll("[data-year-panel]"));
+  const switcher = document.querySelector(".year-switch");
+  const legacy = new Map([
+    ["#project-system-override", "projects/system-override/"],
+    ["#project-liftease", "projects/liftease/"],
+    ["#project-quadrex", "projects/quadrex/"],
+    ["#project-next-build", "projects/next-build/"],
+    ["#project-rc-car", "#projects"]
   ]);
-  const tabs = Array.from(document.querySelectorAll("[data-year]"));
-  const panels = Array.from(document.querySelectorAll("[data-generation]"));
-  const reel = document.getElementById("reel");
-  const views = document.querySelector(".view-switch");
-  const viewButtons = views.querySelectorAll("button");
-  views.hidden = false;
 
-  for (const button of viewButtons) {
-    button.addEventListener("click", () => {
-      for (const option of viewButtons) {
-        const selected = option === button;
-        option.setAttribute("aria-pressed", String(selected));
-        document.getElementById(option.getAttribute("aria-controls")).hidden =
-          !selected;
-      }
-    });
-  }
-
-  document.querySelector(".year-tabs").setAttribute("role", "tablist");
-  for (const tab of tabs) {
-    const year = tab.dataset.year;
-    tab.id = "tab-" + year;
-    tab.setAttribute("role", "tab");
-    tab.setAttribute("aria-controls", "robot-" + year);
-  }
-  for (const panel of panels) {
-    panel.setAttribute("role", "tabpanel");
-    panel.setAttribute("aria-labelledby", "tab-" + panel.dataset.generation);
-    panel.tabIndex = 0;
-  }
-
-  function selectYear(year) {
+  function show(year) {
+    for (const panel of panels) panel.hidden = panel.dataset.yearPanel !== year;
     for (const tab of tabs) {
-      const selected = tab.dataset.year === year;
+      const selected = tab.dataset.yearTab === year;
       tab.setAttribute("aria-selected", String(selected));
       tab.tabIndex = selected ? 0 : -1;
     }
-    for (const panel of panels)
-      panel.hidden = panel.dataset.generation !== year;
   }
 
-  function markSection(hash) {
-    for (const link of document.querySelectorAll("nav a")) {
-      if (hash && link.hash === hash) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    }
-  }
-
-  function followLink() {
-    const project = legacyPages.get(location.hash);
-    if (project) {
-      location.replace("projects/" + project + "/");
+  function readHash() {
+    const hash = location.hash;
+    if (legacy.has(hash)) {
+      location.replace(legacy.get(hash));
       return;
     }
-    const yearTab = tabs.find((tab) => tab.hash === location.hash);
-    if (yearTab) {
-      selectYear(yearTab.dataset.year);
-      document.getElementById("robots").scrollIntoView();
-    }
-    const section = location.hash === "#plans" ? "#projects" : location.hash;
-    markSection(yearTab ? "#robots" : section);
+    const tab = tabs.find(candidate => candidate.hash === hash);
+    if (tab) show(tab.dataset.yearTab);
   }
 
-  function activateTab(tab) {
-    selectYear(tab.dataset.year);
-    markSection("#robots");
-    if (location.hash !== tab.hash) history.pushState(null, "", tab.hash);
-  }
-
-  function isPlainClick(event) {
-    return (
-      event.button === 0 &&
-      !event.metaKey &&
-      !event.ctrlKey &&
-      !event.shiftKey &&
-      !event.altKey
-    );
-  }
-
-  tabs.forEach((tab, index) => {
-    tab.addEventListener("click", (event) => {
-      if (!isPlainClick(event)) return;
-      event.preventDefault();
-      activateTab(tab);
-    });
-    tab.addEventListener("keydown", (event) => {
-      const endpoints = {
-        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+  switcher.setAttribute("role", "tablist");
+  for (const [index, tab] of tabs.entries()) {
+    const year = tab.dataset.yearTab;
+    tab.id = "year-tab-" + year;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", "robot-" + year);
+    tab.addEventListener("click", () => show(year));
+    tab.addEventListener("keydown", event => {
+      const target = {
         ArrowRight: (index + 1) % tabs.length,
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
         Home: 0,
-        End: tabs.length - 1,
-      };
-      if (!Object.hasOwn(endpoints, event.key)) return;
+        End: tabs.length - 1
+      }[event.key];
+      if (target === undefined) return;
       event.preventDefault();
-      const next = tabs[endpoints[event.key]];
+      const next = tabs[target];
       next.focus();
-      activateTab(next);
+      show(next.dataset.yearTab);
+      history.replaceState(null, "", next.hash);
     });
-  });
-  document.querySelector("[data-watch]").addEventListener("click", (event) => {
-    if (isPlainClick(event)) {
-      reel.play().catch(() => {
-        // The native controls also work when autoplay is disabled.
-      });
-    }
-  });
-  selectYear("2026");
-  followLink();
-  window.addEventListener("hashchange", followLink);
+  }
+  for (const panel of panels) {
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", "year-tab-" + panel.dataset.yearPanel);
+    panel.tabIndex = 0;
+  }
+  show("2026");
+  readHash();
+  window.addEventListener("hashchange", readHash);
 })();

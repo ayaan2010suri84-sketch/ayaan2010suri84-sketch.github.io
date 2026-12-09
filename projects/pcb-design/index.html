@@ -3,36 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08111e">
-  <meta name="description" content="I want to spend less time re-soldering loose wires. I’m starting with a small board for sensors that get swapped during testing.">
+  <meta name="theme-color" content="#fafafc">
+  <meta name="description" content="In development">
+  <meta property="og:title" content="Sensor PCB">
   <meta property="og:image" content="https://ayaan2010suri84-sketch.github.io/assets/incheon-robot.webp">
   <link rel="canonical" href="https://ayaan2010suri84-sketch.github.io/projects/pcb-design/">
-  <link rel="icon" href="../../assets/mark.png" type="image/png">
   <link rel="stylesheet" href="../../style.css">
-  <title>My first PCB · Ayaan Suri</title>
   
+  <title>Sensor PCB · Ayaan Suri</title>
 </head>
-<body id="home">
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
-    <div class="wrap nav-inner">
-      <a class="brand" href="../../" aria-label="Ayaan Suri, homepage"><span class="monogram" aria-hidden="true">AS</span>Ayaan Suri</a>
-      <nav aria-label="Portfolio"><a href="../../#projects" aria-current="page">Projects</a><a href="../../#robots">Robots</a><a href="../../#awards">Awards</a><a href="../../#films">Videos</a><a href="../../#about">About</a><a href="../../documents/">Archive</a></nav>
-      <a class="git-link" href="https://github.com/ayaan2010suri84-sketch">GitHub</a>
+    <div class="nav-row wrap">
+      <a class="brand" href="../../">Ayaan Suri</a>
+      <nav aria-label="Portfolio"><a href="../../#projects" aria-current="page">Projects</a><a href="../../#awards">Competition record</a><a href="../../#robots">Robots</a><a href="../../documents/">Archive</a></nav>
+      <a class="github" href="https://github.com/ayaan2010suri84-sketch">GitHub</a>
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <article class="wrap case"><a class="back-link" href="../../#projects">All projects</a>
- <header class="case-title"><p class="eyebrow">Planned build · Electronics</p><h1>My first PCB</h1><p class="case-lede">I want to spend less time re-soldering loose wires. I’m starting with a small board for sensors that get swapped during testing.</p></header>
- <section class="engineering-note"><div class="copy"><h2>Why I want a PCB</h2><p>Soldering each wire takes time. When one comes loose, I have to find it in the chassis, make room for the iron and solder the joint again. I want to route the connections on a board and use plugs for parts I need to swap quickly.</p><p>I’ll start with a small sensor board. I want to draw the schematic, route the traces and check the connector footprints against the parts I already have before I order anything.</p></div></section><section class="engineering-note"><div class="copy"><h2>The board I’m studying</h2><p>Adafruit’s PCA9548 multiplexer shows how several Qwiic sockets fit on one board. I can compare the connections in the schematic with the parts and mounting holes on the actual PCB.</p></div></section><div class="plates"><figure class="plate paper"><div class="plate-frame"><a href="https://cdn-learn.adafruit.com/assets/assets/000/115/918/medium800/components_schem.png?1666014354"><img src="https://cdn-learn.adafruit.com/assets/assets/000/115/918/medium800/components_schem.png?1666014354" alt="Adafruit PCA9548 multiplexer schematic, showing power and eight I²C ports." loading="lazy"></a></div><figcaption>PCA9548 Qwiic multiplexer schematic. Liz Clark, Adafruit. <a href="https://learn.adafruit.com/assets/115918">Source and licence</a>.</figcaption></figure><figure class="plate contain"><div class="plate-frame"><a href="https://cdn-learn.adafruit.com/assets/assets/000/123/211/medium800/components_5626-06.jpg?1690985570"><img src="https://cdn-learn.adafruit.com/assets/assets/000/123/211/medium800/components_5626-06.jpg?1690985570" alt="The Adafruit PCA9548 board connected to multiple sensor boards with Qwiic cables." loading="lazy"></a></div><figcaption>The PCA9548 in a multiple-sensor setup. Liz Clark, Adafruit. <a href="https://learn.adafruit.com/assets/123211">Source and licence</a>.</figcaption></figure></div>
- <div class="next"><a href="../flight-controller/">My custom flight controller plan</a></div></article>
+<article class="case wrap">
+  <a class="return" href="../../#projects">All projects</a>
+  <header class="case-heading">
+    <h1>Sensor PCB</h1><p class="case-summary">In development</p>
+    <p class="case-intro">I’m planning a small board so I can replace sensors without soldering the wires back on between runs.</p>
+  </header>
+  <section class="article-section">
+  <div class="copy"><h2>The first board</h2><p>I’ll draw the schematic, route the traces and check the connectors against the parts I have. I’m using Adafruit’s Qwiic multiplexer as a reference for how the ports are arranged.</p></div>
+  
+</section><div class="media-pair"><figure class="media contain">
+  <div class="image-frame"><img src="https://cdn-learn.adafruit.com/assets/assets/000/115/918/medium800/components_schem.png?1666014354" alt="Adafruit PCA9548 multiplexer schematic." loading="lazy"></div>
+  <figcaption>PCA9548 schematic by Liz Clark, Adafruit. <a href="https://learn.adafruit.com/assets/115918">Source and licence</a>.</figcaption>
+</figure><figure class="media contain">
+  <div class="image-frame"><img src="https://cdn-learn.adafruit.com/assets/assets/000/123/211/medium800/components_5626-06.jpg?1690985570" alt="Adafruit PCA9548 board connected to several sensor boards." loading="lazy"></div>
+  <figcaption>PCA9548 board by Liz Clark, Adafruit. <a href="https://learn.adafruit.com/assets/123211">Source and licence</a>.</figcaption>
+</figure></div>
+</article>
   </main>
   <footer>
-    <div class="wrap footer-inner">
-      <a href="../../">Ayaan Suri</a>
-      <a href="../../documents/">Papers and competition results</a>
+    <div class="wrap footer-row">
+      <a class="brand" href="../../">Ayaan Suri</a>
+      <a href="../../#about">About</a>
+      <a href="../../documents/">Team documents</a>
       <a href="https://github.com/ayaan2010suri84-sketch">GitHub</a>
-      <a href="#home">Back to top</a>
+      <a href="#top">Back to top</a>
     </div>
   </footer>
 </body>

@@ -3,36 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08111e">
-  <meta name="description" content="We wanted to help older adults move everyday items around the house and bring them within reach.">
+  <meta name="theme-color" content="#fafafc">
+  <meta name="description" content="An indoor assistive robot for older adults.">
+  <meta property="og:title" content="LiftEase">
   <meta property="og:image" content="https://ayaan2010suri84-sketch.github.io/assets/incheon-robot.webp">
   <link rel="canonical" href="https://ayaan2010suri84-sketch.github.io/projects/liftease/">
-  <link rel="icon" href="../../assets/mark.png" type="image/png">
   <link rel="stylesheet" href="../../style.css">
-  <title>LiftEase · Ayaan Suri</title>
   
+  <title>LiftEase · Ayaan Suri</title>
 </head>
-<body id="home">
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
-    <div class="wrap nav-inner">
-      <a class="brand" href="../../" aria-label="Ayaan Suri, homepage"><span class="monogram" aria-hidden="true">AS</span>Ayaan Suri</a>
-      <nav aria-label="Portfolio"><a href="../../#projects" aria-current="page">Projects</a><a href="../../#robots">Robots</a><a href="../../#awards">Awards</a><a href="../../#films">Videos</a><a href="../../#about">About</a><a href="../../documents/">Archive</a></nav>
-      <a class="git-link" href="https://github.com/ayaan2010suri84-sketch">GitHub</a>
+    <div class="nav-row wrap">
+      <a class="brand" href="../../">Ayaan Suri</a>
+      <nav aria-label="Portfolio"><a href="../../#projects" aria-current="page">Projects</a><a href="../../#awards">Competition record</a><a href="../../#robots">Robots</a><a href="../../documents/">Archive</a></nav>
+      <a class="github" href="https://github.com/ayaan2010suri84-sketch">GitHub</a>
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <article class="wrap case"><a class="back-link" href="../../#projects">All projects</a>
- <header class="case-title"><p class="eyebrow">School capstone · Assistive robotics</p><h1>LiftEase</h1><p class="case-lede">We wanted to help older adults move everyday items around the house and bring them within reach.</p></header>
- <dl class="case-facts"><div><dt>My role</dt><dd>Hardware, electronics and CAD lead</dd></div><div><dt>Tray height target</dt><dd>1–3 ft</dd></div><div><dt>Payload target</dt><dd>Up to 20 kg</dd></div></dl><section class="engineering-note case-columns"><div class="copy"><h2>Why we built it</h2><p>A trolley can carry a cup or a meal, but a low shelf is still hard to reach if you have trouble bending. Our team designed LiftEase, also called SAHARA, as a cart that follows a person indoors and raises its tray to a height they can reach.</p><p>The design uses a camera to track the person and a remote to start the cart and move the tray. In our prototype demo, the cart follows a person with a cup on the tray.</p></div><figure class="plate contain"><div class="plate-frame"><a href="../../assets/liftease-sketch.webp"><img src="../../assets/liftease-sketch.webp" alt="LiftEase tray concept with the raised and lowered positions." loading="lazy"></a></div><figcaption>The tray concept, with its target height range.</figcaption></figure></section><section class="engineering-note"><div class="copy"><h2>My work on the prototype</h2><p>I led the hardware, electronics and CAD. I worked on how the drive base, sensors and lifting mechanism fit under the tray. In the next test I’d use known weights, place them in the centre and near the edge, and see how the cart turns at different tray heights.</p><p>I’d also ask older adults and caregivers which heights make it easier to reach everyday items while seated or standing.</p></div></section><section class="engineering-note"><div class="copy"><h2>Project brief</h2><ul class="references"><li><a href="../../assets/liftease-brief.pdf">Read the LiftEase brief (PDF)</a></li></ul></div></section>
- <div class="next"><a href="../sahara/">My plan for the next version of SAHARA</a></div></article>
+<article class="case wrap">
+  <a class="return" href="../../#projects">All projects</a>
+  <header class="case-heading">
+    <h1>LiftEase</h1><p class="case-summary">An indoor assistive robot for older adults.</p>
+    <p class="case-intro">Our prototype carries everyday items and brings them within reach.</p>
+  </header>
+  <div class="case-role"><strong>My role</strong><p>I was part of the team and led the hardware work on the prototype.</p></div>
+<section class="article-section split">
+  <div class="copy"><h2>What we built</h2><p>LiftEase is an indoor assistive robot that follows its user, carries everyday items and raises the tray so they’re easier to reach. Our project document calls it SAHARA, short for Support At Home And Reliable Assistance.</p><p>The document lists a 1 to 3 ft tray range, a load of up to 20 kg and up to 40 minutes of continuous operation.</p></div>
+  <figure class="media contain">
+  <div class="image-frame"><img src="../../assets/liftease-sketch.webp" alt="Sketch of the tray at two points in its height range." loading="lazy"></div>
+  <figcaption>The adjustable tray, shown at two heights.</figcaption>
+</figure>
+</section>
+<section class="article-section">
+  <div class="copy"><h2>How it follows a person</h2><p>The user starts person-following mode with the remote and stands in front of the camera for two seconds. The robot locks onto that person. Switching follow mode off and back on resets the lock. The remote also raises or lowers the tray.</p><p>A Raspberry Pi runs Ubuntu, ROS and Python. The Pi Camera tracks the person using OpenCV and a TensorFlow Lite model. LiDAR provides obstacle sensing indoors.</p></div>
+  
+</section>
+<section class="article-section">
+  <div class="copy"><h2>Testing and next steps</h2><p>Our team tested the robot in care homes and at a team member’s grandparents’ home. The project document lists the build cost at about ₹25,000.</p><p>The team is working on LiDAR-based mapping and advanced obstacle avoidance so the robot can navigate known spaces more independently.</p></div>
+  
+</section>
+</article>
   </main>
   <footer>
-    <div class="wrap footer-inner">
-      <a href="../../">Ayaan Suri</a>
-      <a href="../../documents/">Papers and competition results</a>
+    <div class="wrap footer-row">
+      <a class="brand" href="../../">Ayaan Suri</a>
+      <a href="../../#about">About</a>
+      <a href="../../documents/">Team documents</a>
       <a href="https://github.com/ayaan2010suri84-sketch">GitHub</a>
-      <a href="#home">Back to top</a>
+      <a href="#top">Back to top</a>
     </div>
   </footer>
 </body>

@@ -3,36 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08111e">
-  <meta name="description" content="I’m redesigning the base, switching to 12 V drive motors and moving the sensor connections to Qwiic.">
+  <meta name="theme-color" content="#fafafc">
+  <meta name="description" content="In development">
+  <meta property="og:title" content="Next Rescue Line robot">
   <meta property="og:image" content="https://ayaan2010suri84-sketch.github.io/assets/incheon-robot.webp">
   <link rel="canonical" href="https://ayaan2010suri84-sketch.github.io/projects/next-build/">
-  <link rel="icon" href="../../assets/mark.png" type="image/png">
   <link rel="stylesheet" href="../../style.css">
-  <title>Next Rescue Line robot · Ayaan Suri</title>
   
+  <title>Next Rescue Line robot · Ayaan Suri</title>
 </head>
-<body id="home">
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
-    <div class="wrap nav-inner">
-      <a class="brand" href="../../" aria-label="Ayaan Suri, homepage"><span class="monogram" aria-hidden="true">AS</span>Ayaan Suri</a>
-      <nav aria-label="Portfolio"><a href="../../#projects" aria-current="page">Projects</a><a href="../../#robots">Robots</a><a href="../../#awards">Awards</a><a href="../../#films">Videos</a><a href="../../#about">About</a><a href="../../documents/">Archive</a></nav>
-      <a class="git-link" href="https://github.com/ayaan2010suri84-sketch">GitHub</a>
+    <div class="nav-row wrap">
+      <a class="brand" href="../../">Ayaan Suri</a>
+      <nav aria-label="Portfolio"><a href="../../#projects" aria-current="page">Projects</a><a href="../../#awards">Competition record</a><a href="../../#robots">Robots</a><a href="../../documents/">Archive</a></nav>
+      <a class="github" href="https://github.com/ayaan2010suri84-sketch">GitHub</a>
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <article class="wrap case"><a class="back-link" href="../../#projects">All projects</a>
- <header class="case-title"><p class="eyebrow">Planned build</p><h1>Next Rescue Line robot</h1><p class="case-lede">I’m redesigning the base, switching to 12 V drive motors and moving the sensor connections to Qwiic.</p></header>
- <section class="engineering-note case-columns"><div class="copy"><h2>A new base and a 12 V drivetrain</h2><p>I’m changing the chassis to fit 12 V drive motors. I want to make room to reach the motor drivers, battery connectors and wiring when the robot is fully assembled. If something fails during practice, I’d like to replace it without taking off the entire top of the robot.</p></div><figure class="plate contain"><div class="plate-frame"><a href="../../assets/cad-2026.webp"><img src="../../assets/cad-2026.webp" alt="CAD of the previous 2026 robot chassis." loading="lazy"></a></div><figcaption>The 2026 base I’m starting from.</figcaption></figure></section><section class="engineering-note"><div class="copy"><h2>Qwiic connectors for the sensors</h2><p>I want to switch the I²C sensors to Qwiic-compatible boards so I can plug in a replacement without chasing individual wires through the chassis. For line following, I’ll try a Raspberry Pi 5 with an IMX219 camera and OpenCV.</p></div></section><section class="engineering-note"><div class="copy"><h2>What I’ll measure</h2><p>On the same practice course, I’ll record how many turns the robot misses, how long the camera and controller take to react to a turn, and how hot the motor driver gets after a run. I’ll also time how long it takes to change a sensor.</p></div></section>
- <div class="next"><a href="../pcb-design/">Why I want to design a PCB</a></div></article>
+<article class="case wrap">
+  <a class="return" href="../../#projects">All projects</a>
+  <header class="case-heading">
+    <h1>Next Rescue Line robot</h1><p class="case-summary">In development</p>
+    <p class="case-intro">I’m redesigning the base around 12 V drive motors and Qwiic-compatible sensor boards.</p>
+  </header>
+  <section class="article-section split">
+  <div class="copy"><h2>What I’m changing</h2><p>I want to reach the motor drivers and sensor connections without taking the robot apart. The plan is to try the Raspberry Pi 5 with an IMX219 camera and use OpenCV for line following.</p></div>
+  <figure class="media contain">
+  <div class="image-frame"><img src="../../assets/cad-2026.webp" alt="The previous chassis in Fusion 360." loading="lazy"></div>
+  <figcaption>The 2026 chassis I’m starting from.</figcaption>
+</figure>
+</section><section class="article-section">
+  <div class="copy"><h2>What I’ll measure</h2><p>On the same practice course, I’ll count missed turns, time the steering response and measure motor-driver temperature. I’ll also time how long it takes to swap a sensor.</p></div>
+  
+</section>
+</article>
   </main>
   <footer>
-    <div class="wrap footer-inner">
-      <a href="../../">Ayaan Suri</a>
-      <a href="../../documents/">Papers and competition results</a>
+    <div class="wrap footer-row">
+      <a class="brand" href="../../">Ayaan Suri</a>
+      <a href="../../#about">About</a>
+      <a href="../../documents/">Team documents</a>
       <a href="https://github.com/ayaan2010suri84-sketch">GitHub</a>
-      <a href="#home">Back to top</a>
+      <a href="#top">Back to top</a>
     </div>
   </footer>
 </body>
