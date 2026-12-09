@@ -2,18 +2,28 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f6f7f1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ayaan Suri · Robotics maker portfolio</title>
     <meta
       name="description"
-      content="Ayaan Suri’s maker portfolio. Explore five generations of RoboCupJunior Rescue Line robots, the LiftEase assistive robot, competition films and engineering notes."
+      content="My robotics projects, from WRO and five years of RoboCupJunior builds to LiftEase. I lead hardware, electronics and CAD for System Override."
     />
-    <title>Ayaan Suri · Robotics maker portfolio</title>
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Ayaan Suri · Robotics maker portfolio" />
+    <meta
+      property="og:description"
+      content="My robotics projects, from WRO and five years of RoboCupJunior builds to LiftEase. I lead hardware, electronics and CAD for System Override."
+    />
+    <meta
+      property="og:image"
+      content="https://ayaan2010suri84-sketch.github.io/assets/profile-cover.png"
+    />
+    <link rel="canonical" href="https://ayaan2010suri84-sketch.github.io/" />
     <link rel="icon" type="image/png" href="assets/mark.png" />
     <link rel="stylesheet" href="style.css" />
-    <script src="site.js" defer></script>
+    <script defer src="site.js"></script>
   </head>
-  <body>
+  <body id="home">
     <a class="skip" href="#main">Skip to content</a>
     <header class="masthead">
       <div class="wrap nav-inner">
@@ -22,892 +32,603 @@
           ><span>Maker portfolio</span></a
         >
         <nav aria-label="Portfolio">
-          <a href="#projects">Projects</a><a href="#robots">Robot archive</a
-          ><a href="#films">Films</a><a href="#awards">Awards</a
-          ><a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#robots">Robots</a>
+          <a href="#films">Videos</a>
+          <a href="#awards">Awards</a>
+          <a href="#about">About</a>
         </nav>
+        <a class="git-link" href="https://github.com/ayaan2010suri84-sketch"
+          >GitHub <span class="out" aria-hidden="true">→</span></a
+        >
       </div>
     </header>
     <main id="main" tabindex="-1">
-      <div id="home" data-home>
-        <section class="hero wrap" aria-labelledby="hero-title">
-          <div class="hero-copy">
-            <p class="eyebrow">
-              <span class="rule"></span>Student maker · India
-            </p>
-            <h1 id="hero-title">
-              Ayaan <br />Suri<span class="orange">.</span>
-            </h1>
-            <p class="intro">
-              I build autonomous robots. I design their chassis, wire their
-              electronics, and train the cameras they use to find their way.
-            </p>
-            <div class="actions">
-              <a class="button dark" href="#projects">Explore projects</a
-              ><a class="button light" href="#films" data-watch
-                ><span class="play" aria-hidden="true"></span>Watch a run</a
-              >
-            </div>
-          </div>
-          <figure class="hero-board">
-            <div class="drafting">
-              <i class="register tl"></i><i class="register tr"></i
-              ><i class="register bl"></i><i class="register br"></i>
-              <span class="board-tag">Rescue Line / 2026</span>
-              <img
-                class="hero-robot"
-                src="assets/system-override-cutout.webp"
-                alt="The 2026 System Override robot holding a silver rescue ball above its blue chassis."
-                width="586"
-                height="704"
-                fetchpriority="high"
-              />
-              <span class="annotation ann-claw" aria-hidden="true"
-                >Rescue claw</span
-              ><span class="annotation ann-wheel" aria-hidden="true"
-                >Silicone tread</span
-              >
-            </div>
-            <figcaption>
-              <span
-                ><i class="square" aria-hidden="true"></i>System Override</span
-              ><span class="mono">RoboCupJunior</span>
-            </figcaption>
-          </figure>
-        </section>
-        <div class="stats wrap" aria-label="Portfolio in numbers">
-          <div>
-            <strong>05</strong><span>Robot generations<br />2022–2026</span>
-          </div>
-          <div>
-            <strong>14</strong
-            ><span>Robotics trophies<br />7 international</span>
-          </div>
-          <div>
-            <strong>1st</strong
-            ><span>Rescue Line SuperTeam<br />Incheon, 2026</span>
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="rule"></span>Team captain · System Override
+          </p>
+          <h1 id="hero-title">Ayaan <span>Suri</span></h1>
+          <p class="intro">
+            I saved up my pocket money to buy a 3D printer. Now I use it to make
+            parts for the robots my team takes to RoboCup.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#projects"
+              >My projects <span aria-hidden="true">↓</span></a
+            >
+            <a class="button secondary" href="#films" data-watch
+              ><span class="play" aria-hidden="true"></span>Watch a run</a
+            >
           </div>
         </div>
-        <section
-          class="section wrap"
-          id="projects"
-          aria-labelledby="projects-title"
-        >
+        <figure class="hero-board">
+          <div class="drafting" id="robot-view">
+            <img
+              class="hero-robot"
+              src="assets/system-override-cutout.webp"
+              width="586"
+              height="704"
+              fetchpriority="high"
+              alt="Our 2026 System Override robot holding a silver rescue ball in its claw."
+            />
+            <span class="annotation ann-claw" aria-hidden="true"
+              >Rescue claw</span
+            >
+            <span class="annotation ann-wheel" aria-hidden="true"
+              >Silicone tyre</span
+            >
+            <span class="annotation ann-lens" aria-hidden="true">OpenMV</span>
+          </div>
+          <div class="cad-view" id="cad-view" hidden>
+            <img
+              src="assets/cad-2026.webp"
+              alt="The Fusion 360 chassis assembly with the wheel guards, base plates and top handle."
+              width="902"
+              height="920"
+            />
+          </div>
+          <figcaption>
+            <a href="projects/system-override/" class="board-name"
+              >System Override <span>2026</span></a
+            >
+            <div
+              class="view-switch"
+              aria-label="Robot view"
+              role="group"
+              hidden
+            >
+              <button
+                type="button"
+                aria-pressed="true"
+                aria-controls="robot-view"
+              >
+                Photo
+              </button>
+              <button
+                type="button"
+                aria-pressed="false"
+                aria-controls="cad-view"
+              >
+                CAD
+              </button>
+            </div>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section
+        id="projects"
+        class="wrap section projects"
+        aria-labelledby="projects-title"
+      >
+        <div class="section-heading">
+          <h2 id="projects-title">Projects</h2>
+          <a class="text-link" href="#plans"
+            >Planned builds <span aria-hidden="true">↓</span></a
+          >
+        </div>
+        <div class="project-grid">
+          <a class="project-card" href="projects/system-override/">
+            <div class="card-image system-override">
+              <img
+                src="assets/incheon-robot.webp"
+                alt="Our 2026 Rescue Line robot on the workbench."
+                loading="lazy"
+              />
+            </div>
+            <div class="card-body">
+              <span class="category">Rescue Line · RoboCupJunior</span>
+              <h3>
+                System Override <span class="out" aria-hidden="true">→</span>
+              </h3>
+              <p>
+                I lead hardware, electronics and CAD. We tested six chassis
+                layouts and made our own silicone tyres for this robot.
+              </p>
+            </div></a
+          ><a class="project-card" href="projects/liftease/">
+            <div class="card-image liftease">
+              <img
+                src="assets/liftease-sketch.webp"
+                alt="A concept drawing of the tray at two different heights."
+                loading="lazy"
+              />
+            </div>
+            <div class="card-body">
+              <span class="category">Assistive robotics</span>
+              <h3>LiftEase <span class="out" aria-hidden="true">→</span></h3>
+              <p>
+                Our team designed a cart that follows someone around the house
+                and lifts what they’re carrying within reach.
+              </p>
+            </div></a
+          ><a class="project-card" href="projects/quadrex/">
+            <div class="card-image quadrex">
+              <img
+                src="assets/robot-2024.webp"
+                alt="The LEGO EV3 robot we built for the 2024 season."
+                loading="lazy"
+              />
+            </div>
+            <div class="card-body">
+              <span class="category">Rescue Line · 2022–2024</span>
+              <h3>QuadreX <span class="out" aria-hidden="true">→</span></h3>
+              <p>
+                We started with LEGO EV3. By our third season we had an Arduino,
+                an OpenMV camera and a very full chassis.
+              </p>
+            </div></a
+          >
+        </div>
+        <div class="other-build">
+          <span class="category">Control design</span
+          ><a href="projects/rc-car/"
+            >Four-motor RC car <span class="out" aria-hidden="true">→</span></a
+          ><span>Arduino sketches for the remote and car</span>
+        </div>
+        <div class="plans" id="plans">
+          <h2>Planned builds</h2>
+          <div class="plan-list">
+            <a href="projects/flight-controller/"
+              ><strong>Custom flight controller</strong
+              ><span
+                >I want to design a board that can tell which way it’s
+                tilted.</span
+              ><span class="jump out" aria-hidden="true">→</span></a
+            ><a href="projects/rc-f1-car/"
+              ><strong>RC F1 car</strong
+              ><span
+                >I’ll start with the suspension and see how the wheels move over
+                bumps.</span
+              ><span class="jump out" aria-hidden="true">→</span></a
+            ><a href="projects/pcb-design/"
+              ><strong>My first PCB</strong
+              ><span
+                >I want to learn how to turn my sensor wiring into a printed
+                circuit board.</span
+              ><span class="jump out" aria-hidden="true">→</span></a
+            ><a href="projects/sahara/"
+              ><strong>SAHARA, my own version</strong
+              ><span
+                >I want to redesign the base of our LiftEase robot and test how
+                it turns with a raised tray.</span
+              ><span class="jump out" aria-hidden="true">→</span></a
+            ><a href="projects/next-build/"
+              ><strong>Next Rescue Line robot</strong
+              ><span
+                >I’m planning a Raspberry Pi 5 build to compare how quickly the
+                robot reacts to turns.</span
+              ><span class="jump out" aria-hidden="true">→</span></a
+            >
+          </div>
+        </div>
+      </section>
+      <section
+        class="archive-section"
+        id="robots"
+        aria-labelledby="robots-title"
+      >
+        <div class="wrap section">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">
-                <span class="rule"></span>Engineering projects
-              </p>
-              <h2 id="projects-title">
-                Selected builds<span class="orange">.</span>
-              </h2>
+              <p class="eyebrow"><span class="rule"></span>Robot archive</p>
+              <h2 id="robots-title">Five years of robots</h2>
             </div>
+            <p class="heading-note">Pick a year to see what we changed.</p>
           </div>
-          <div class="project-grid">
-            <a class="project-card" href="#project-system-override"
-              ><div class="card-image">
+          <div class="year-tabs" aria-label="Choose a robot generation">
+            <a href="#robot-2022" data-year="2022">2022</a
+            ><a href="#robot-2023" data-year="2023">2023</a
+            ><a href="#robot-2024" data-year="2024">2024</a
+            ><a href="#robot-2025" data-year="2025">2025</a
+            ><a href="#robot-2026" data-year="2026">2026</a>
+          </div>
+          <div class="generations">
+            <article id="robot-2022" class="generation" data-generation="2022">
+              <figure>
                 <img
-                  src="assets/incheon-robot.webp"
-                  alt="The black-and-yellow System Override robot photographed from above at the 2026 competition."
-                  width="845"
-                  height="900"
+                  src="assets/robot-2022.webp"
+                  alt="Front view of the 2022 white EV3 robot with exposed wiring and red sensor lights."
+                  width="807"
+                  height="605"
                   loading="lazy"
                 />
-              </div>
-              <div class="card-body">
-                <span class="category">Competition robotics</span>
-                <h3>System Override</h3>
+              </figure>
+              <div class="generation-text">
+                <p class="eyebrow">2022 · LEGO Mindstorms</p>
+                <h3>My first Rescue Line robot</h3>
                 <p>
-                  A two-camera robot that follows a line, crosses ramps and
-                  picks up rescue balls.
+                  I started competing at the World Robot Olympiad (WRO). For
+                  Rescue Line, the first job was to get an EV3 robot to stay on
+                  a black line through a turn.
                 </p>
-                <span class="read-link">Explore this build</span>
-              </div></a
-            >
-            <a class="project-card" href="#project-liftease"
-              ><div class="card-image sketch">
+                <a class="text-link" href="projects/quadrex/"
+                  >Read about my early builds</a
+                >
+              </div>
+            </article>
+            <article id="robot-2023" class="generation" data-generation="2023">
+              <figure>
                 <img
-                  src="assets/liftease-sketch.webp"
-                  alt="Concept sketch of LiftEase’s tray at two heights."
-                  width="1200"
-                  height="720"
+                  src="assets/robot-2023.webp"
+                  alt="The 2023 robot on a white field with its two bright red front sensors."
+                  width="832"
+                  height="468"
                   loading="lazy"
                 />
-              </div>
-              <div class="card-body">
-                <span class="category">Assistive robotics</span>
-                <h3>LiftEase</h3>
+              </figure>
+              <div class="generation-text">
+                <p class="eyebrow">2023 · QuadreX</p>
+                <h3>Adding an Arduino</h3>
                 <p>
-                  A person-following cart with a lifting tray for older adults
-                  who find carrying or bending difficult.
+                  We paired the EV3 with an Arduino so we could use extra
+                  sensors to sort rescue balls. QuadreX took first place in
+                  Primary Rescue Line at RoboCup Asia-Pacific in South Korea.
                 </p>
-                <span class="read-link">Explore this build</span>
-              </div></a
-            >
-            <a class="project-card" href="#project-quadrex"
-              ><div class="card-image early-card">
+                <a class="text-link" href="projects/quadrex/"
+                  >How we built it</a
+                >
+              </div>
+            </article>
+            <article id="robot-2024" class="generation" data-generation="2024">
+              <figure>
                 <img
                   src="assets/robot-2024.webp"
-                  alt="The 2024 QuadreX robot, built around EV3 with a projecting pickup mechanism."
+                  alt="The compact 2024 QuadreX robot photographed from its front corner."
                   width="384"
                   height="288"
                   loading="lazy"
                 />
-              </div>
-              <div class="card-body">
-                <span class="category">Competition robotics</span>
-                <h3>QuadreX</h3>
+              </figure>
+              <div class="generation-text">
+                <p class="eyebrow">2024 · QuadreX</p>
+                <h3>A camera for evacuation</h3>
                 <p>
-                  My early Rescue Line builds, from an EV3 base to a robot that
-                  could use a camera in the rescue zone.
+                  We kept the EV3 and Arduino and added an OpenMV camera to look
+                  for rescue balls and drop-off points. I managed the hardware
+                  and programmed the EV3 for the rescue area.
                 </p>
-                <span class="read-link">Explore this build</span>
-              </div></a
-            >
-          </div>
-          <div class="bench">
-            <span class="category">On my workbench</span
-            ><a href="#project-rc-car"
-              >Four-motor RC car <small>Control design</small></a
-            ><a href="#project-next-build"
-              >Next Rescue Line robot <small>Design in progress</small></a
-            >
-          </div>
-        </section>
-        <section
-          class="archive-section"
-          id="robots"
-          aria-labelledby="robots-title"
-        >
-          <div class="wrap section">
-            <div class="section-heading">
-              <div>
-                <p class="eyebrow"><span class="rule"></span>Robot archive</p>
-                <h2 id="robots-title">
-                  Five years on the track<span class="orange">.</span>
-                </h2>
-              </div>
-              <p class="heading-note">
-                Each photo shows the robot we built that season.
-              </p>
-            </div>
-            <div class="year-tabs" aria-label="Choose a robot generation">
-              <a href="#robot-2022" data-year="2022">2022</a
-              ><a href="#robot-2023" data-year="2023">2023</a
-              ><a href="#robot-2024" data-year="2024">2024</a
-              ><a href="#robot-2025" data-year="2025">2025</a
-              ><a href="#robot-2026" data-year="2026">2026</a>
-            </div>
-            <div class="generations">
-              <article
-                id="robot-2022"
-                class="generation"
-                data-generation="2022"
-              >
-                <figure>
-                  <img
-                    src="assets/robot-2022.webp"
-                    alt="Front view of the 2022 white EV3 robot with exposed wiring and red sensor lights."
-                    width="807"
-                    height="605"
-                    loading="lazy"
-                  />
-                </figure>
-                <div class="generation-text">
-                  <p class="eyebrow">2022 · First competition build</p>
-                  <h3>Starting with EV3</h3>
-                  <p>
-                    I started competing with a LEGO EV3 robot. The first job was
-                    getting the sensors and drive base to keep the robot on a
-                    black line.
-                  </p>
-                  <a class="text-link" href="#project-quadrex"
-                    >Read about my early builds</a
-                  >
-                </div>
-              </article>
-              <article
-                id="robot-2023"
-                class="generation"
-                data-generation="2023"
-              >
-                <figure>
-                  <img
-                    src="assets/robot-2023.webp"
-                    alt="The 2023 robot on a white field with its two bright red front sensors."
-                    width="832"
-                    height="468"
-                    loading="lazy"
-                  />
-                </figure>
-                <div class="generation-text">
-                  <p class="eyebrow">2023 · QuadreX</p>
-                  <h3>Adding an Arduino</h3>
-                  <p>
-                    We paired the EV3 with an Arduino so we could use extra
-                    sensors to sort rescue balls. QuadreX took first place in
-                    Primary Rescue Line at RoboCup Asia-Pacific in South Korea.
-                  </p>
-                  <a class="text-link" href="#project-quadrex"
-                    >Read the QuadreX build</a
-                  >
-                </div>
-              </article>
-              <article
-                id="robot-2024"
-                class="generation"
-                data-generation="2024"
-              >
-                <figure>
-                  <img
-                    src="assets/robot-2024.webp"
-                    alt="The compact 2024 QuadreX robot photographed from its front corner."
-                    width="384"
-                    height="288"
-                    loading="lazy"
-                  />
-                </figure>
-                <div class="generation-text">
-                  <p class="eyebrow">2024 · QuadreX</p>
-                  <h3>A camera for evacuation</h3>
-                  <p>
-                    We kept the EV3 and Arduino and added an OpenMV camera to
-                    look for rescue balls and drop-off points. I managed the
-                    hardware and programmed the EV3 for the rescue area.
-                  </p>
-                  <a class="text-link" href="#project-quadrex"
-                    >Read the QuadreX build</a
-                  >
-                </div>
-              </article>
-              <article
-                id="robot-2025"
-                class="generation"
-                data-generation="2025"
-              >
-                <figure>
-                  <img
-                    src="assets/robot-2025.webp"
-                    alt="The 2025 robot resting across a black line on the practice field."
-                    width="615"
-                    height="615"
-                    loading="lazy"
-                  />
-                </figure>
-                <div class="generation-text">
-                  <p class="eyebrow">2025 · System Override</p>
-                  <h3>Making room on the chassis</h3>
-                  <p>
-                    We kept the controller setup, removed the EV3 casing and
-                    fitted a longer-lasting battery. That season included a
-                    first-place finish in Singapore’s international U19 Rescue
-                    Line category.
-                  </p>
-                  <a class="text-link" href="#films"
-                    >Watch the team’s footage</a
-                  >
-                </div>
-              </article>
-              <article
-                id="robot-2026"
-                class="generation"
-                data-generation="2026"
-              >
-                <figure>
-                  <img
-                    src="assets/robot-2026.webp"
-                    alt="The blue open-source 2026 robot with custom white silicone wheels, two cameras and a lifting claw."
-                    width="810"
-                    height="1080"
-                    loading="lazy"
-                  />
-                </figure>
-                <div class="generation-text">
-                  <p class="eyebrow">2026 · System Override</p>
-                  <h3>A fully custom chassis</h3>
-                  <p>
-                    I designed the printed parts in Fusion 360. We moved the
-                    line camera to the middle of the chassis and gave the second
-                    camera its own job in the evacuation area.
-                  </p>
-                  <a class="text-link" href="#project-system-override"
-                    >See inside the 2026 robot</a
-                  >
-                </div>
-              </article>
-            </div>
-            <p class="credit">
-              Robot photographs from our
-              <a
-                href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#doc-poster"
-                >2026 team poster</a
-              >
-              and
-              <a
-                href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#doc-tdp_pdf_optional"
-                >engineering paper</a
-              >.
-            </p>
-          </div>
-        </section>
-        <section class="section wrap" id="films" aria-labelledby="films-title">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow"><span class="rule"></span>Competition films</p>
-              <h2 id="films-title">
-                On the course<span class="orange">.</span>
-              </h2>
-            </div>
-          </div>
-          <div class="film-layout">
-            <div class="film-stage">
-              <video
-                id="reel"
-                width="720"
-                height="1280"
-                controls
-                playsinline
-                muted
-                preload="none"
-                poster="assets/reel-poster.webp"
-                aria-label="System Override competition reel"
-              >
-                <source
-                  src="assets/system-override-reel.mp4"
-                  type="video/mp4"
-                />
-                <a href="assets/system-override-reel.mp4"
-                  >Open the competition reel</a
+                <a class="text-link" href="projects/quadrex/"
+                  >How we built it</a
                 >
-              </video>
-            </div>
-            <div class="film-notes">
-              <p class="category">System Override · 44 seconds</p>
-              <h3>Rescue Line in motion</h3>
-              <p>
-                Watch the robot follow the marked course, pass the rescue balls
-                and drive down a ramp. The raised arm and the wheels are both
-                visible as it changes slope.
-              </p>
-              <div class="film-other">
-                <p class="category">Technical presentation · 2026</p>
-                <h4>How our robot works</h4>
+              </div>
+            </article>
+            <article id="robot-2025" class="generation" data-generation="2025">
+              <figure>
+                <img
+                  src="assets/robot-2025.webp"
+                  alt="The 2025 robot resting across a black line on the practice field."
+                  width="615"
+                  height="615"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="generation-text">
+                <p class="eyebrow">2025 · System Override</p>
+                <h3>Making room on the chassis</h3>
                 <p>
-                  Our team’s presentation for RoboCupJunior in Incheon
-                  accompanies the poster, bill of materials and code.
+                  We kept the controller setup, removed the EV3 casing and
+                  fitted a longer-lasting battery. That season included a
+                  first-place finish in Singapore’s international U19 Rescue
+                  Line category.
                 </p>
-                <div class="resource-row">
-                  <a
-                    class="text-link"
-                    href="https://www.youtube.com/watch?v=_z3j6VLZB60"
-                    >Watch on YouTube</a
-                  ><a
-                    class="text-link"
-                    href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#watch"
-                    >Competition archive</a
-                  >
-                </div>
+                <a class="text-link" href="#films">Watch the team’s footage</a>
+              </div>
+            </article>
+            <article id="robot-2026" class="generation" data-generation="2026">
+              <figure>
+                <img
+                  src="assets/robot-2026.webp"
+                  alt="Our 2026 robot with custom white silicone wheels, two cameras and a lifting claw."
+                  width="810"
+                  height="1080"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="generation-text">
+                <p class="eyebrow">2026 · System Override</p>
+                <h3>A fully custom chassis</h3>
+                <p>
+                  I designed the printed parts in Fusion 360. We moved the line
+                  camera to the middle of the chassis and gave the second camera
+                  its own job in the evacuation area.
+                </p>
+                <a class="text-link" href="projects/system-override/"
+                  >See inside the 2026 robot</a
+                >
+              </div>
+            </article>
+          </div>
+          <p class="credit">
+            Robot photographs from our
+            <a
+              href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#doc-poster"
+              >2026 team poster</a
+            >
+            and
+            <a
+              href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#doc-tdp_pdf_optional"
+              >engineering paper</a
+            >.
+          </p>
+        </div>
+      </section>
+      <section class="section wrap" id="films" aria-labelledby="films-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="films-title">RoboCup videos</h2>
+          </div>
+        </div>
+        <div class="film-layout">
+          <div class="film-stage">
+            <video
+              id="reel"
+              width="720"
+              height="1280"
+              controls
+              playsinline
+              muted
+              preload="none"
+              poster="assets/reel-poster.webp"
+              aria-label="System Override competition reel"
+            >
+              <source src="assets/system-override-reel.mp4" type="video/mp4" />
+              <a href="assets/system-override-reel.mp4"
+                >Open the competition reel</a
+              >
+            </video>
+          </div>
+          <div class="film-notes">
+            <p class="category">System Override · 44 seconds</p>
+            <h3>A run with System Override</h3>
+            <p>
+              Watch the front wheels as the robot comes down the ramp. Getting
+              the tyres to grip on a slope was one of the reasons I started
+              making my own.
+            </p>
+            <div class="film-other">
+              <p class="category">Technical presentation · 2026</p>
+              <h4>How our robot works</h4>
+              <p>
+                In our presentation for RoboCupJunior in Incheon, we explain the
+                cameras, the claw and how the parts fit together.
+              </p>
+              <div class="resource-row">
+                <a
+                  class="text-link"
+                  href="https://www.youtube.com/watch?v=_z3j6VLZB60"
+                  >Watch on YouTube</a
+                ><a
+                  class="text-link"
+                  href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#watch"
+                  >Competition archive</a
+                >
               </div>
             </div>
           </div>
-        </section>
-        <section
-          class="awards-section"
-          id="awards"
-          aria-labelledby="awards-title"
-        >
-          <div class="section wrap awards-layout">
-            <div class="awards-heading">
-              <p class="eyebrow">
-                <span class="rule"></span>Competition record
-              </p>
-              <h2 id="awards-title">
-                Awards <br />&amp; results<span class="orange">.</span>
-              </h2>
-            </div>
-            <div class="awards-list">
-              <details open>
-                <summary>
-                  <span>2026</span
-                  ><span class="summary-label">System Override</span>
-                </summary>
-                <ul>
-                  <li>
-                    <strong>1st · Rescue Line SuperTeam</strong>RoboCupJunior
-                    Internationals, Incheon. Shared with NLO Rescue CRO Team.
-                    <a
-                      href="https://rescue.rcj.cloud/events/2026/RoboCup2026/award"
-                      >Award list</a
-                    >
-                  </li>
-                  <li>
-                    <strong>15th of 26 · Rescue Line final ranking</strong
-                    >RoboCupJunior Internationals, Incheon.
-                    <a
-                      href="https://rescue.rcj.cloud/events/2026/Scores/RCJ2026_Final-Ranking_Line.pdf"
-                      >Official scores</a
-                    >
-                  </li>
-                  <li>
-                    <strong>1st · Rescue Line</strong>RoboCupJunior India
-                    Nationals.
-                    <a
-                      href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#doc-poster"
-                      >Team poster</a
-                    >
-                  </li>
-                </ul>
-              </details>
-              <details>
-                <summary>
-                  <span>2025</span
-                  ><span class="summary-label">System Override</span>
-                </summary>
-                <ul>
-                  <li>
-                    <strong>1st · U19 Rescue Line, international teams</strong
-                    >RoboCup Singapore Open.
-                    <a
-                      href="https://2025.robocupsg.org/wp-content/2025/Results/2A.%20RoboCup_SG_Open_2025_Award_Junior_Rescue.pdf#page=2"
-                      >Official results</a
-                    >
-                  </li>
-                  <li>
-                    <strong
-                      >Best Team Description Paper · Secondary Rescue
-                      Line</strong
-                    >RoboCup Asia-Pacific, Abu Dhabi.
-                    <a
-                      href="https://2025.robocupap.org/wp-content/2025/Results/3.%20RCAP2025_Award_Junior_Rescue.pdf#page=2"
-                      >Award list</a
-                    >
-                  </li>
-                  <li>
-                    <strong>Influencer Award · RoboCupJunior</strong>RoboCup
-                    Singapore Open.
-                    <a
-                      href="https://2025.robocupsg.org/wp-content/2025/Results/8A.%20RoboCup_SG_Open_2025_Award_Influencer.pdf"
-                      >Award list</a
-                    >
-                  </li>
-                  <li>
-                    <strong>2nd · Rescue Line</strong>RoboCupJunior India
-                    Nationals.
-                    <a
-                      href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#doc-poster"
-                      >Team poster</a
-                    >
-                  </li>
-                </ul>
-              </details>
-              <details>
-                <summary>
-                  <span>2024</span><span class="summary-label">QuadreX</span>
-                </summary>
-                <ul>
-                  <li>
-                    <strong>1st · Secondary Rescue Line</strong>RoboCup
-                    Asia-Pacific, Qingdao.
-                    <a
-                      href="https://qingdao2024.robocupap.org/wp-content/2024/5A.RCAP2024_Award_Junior_Rescue.pdf#page=2"
-                      >Official results</a
-                    >
-                  </li>
-                  <li>
-                    <strong>Influencer Award · Secondary Rescue</strong>RoboCup
-                    Asia-Pacific, Qingdao.
-                    <a
-                      href="https://qingdao2024.robocupap.org/wp-content/2024/9A.RCAP2024_Award_Influencer.pdf"
-                      >Award list</a
-                    >
-                  </li>
-                  <li>
-                    <strong>2nd at Nationals · Bronze at Regionals</strong
-                    >RoboCupJunior India, Rescue Line.
-                    <a
-                      href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#doc-poster"
-                      >Team poster</a
-                    >
-                  </li>
-                </ul>
-              </details>
-              <details>
-                <summary>
-                  <span>2023</span><span class="summary-label">QuadreX</span>
-                </summary>
-                <ul>
-                  <li>
-                    <strong>1st · Primary Rescue Line</strong>RoboCup
-                    Asia-Pacific, PyeongChang, South Korea.
-                    <a
-                      href="https://2023.robocupap.org/wp-content/uploads/results/RCAP2023_Award_Junior_Rescue.pdf#page=2"
-                      >Official results</a
-                    >
-                  </li>
-                </ul>
-              </details>
-            </div>
+        </div>
+      </section>
+      <section
+        class="awards-section"
+        id="awards"
+        aria-labelledby="awards-title"
+      >
+        <div class="section wrap awards-layout">
+          <div class="awards-heading">
+            <h2 id="awards-title">Awards &amp; results</h2>
+            <p class="count-note">
+              I’ve won 14 robotics trophies with my teams, including seven at
+              international events.
+            </p>
           </div>
-        </section>
-        <section
-          class="section wrap about-layout"
-          id="about"
-          aria-labelledby="about-title"
-        >
-          <div>
-            <p class="eyebrow"><span class="rule"></span>About me</p>
-            <h2 id="about-title">
-              At the <br />workbench<span class="orange">.</span>
-            </h2>
+          <div class="awards-list">
+            <details open>
+              <summary>
+                <span>2026</span
+                ><span class="summary-label">System Override</span>
+              </summary>
+              <ul>
+                <li>
+                  <strong>1st · Rescue Line SuperTeam</strong>RoboCupJunior
+                  Internationals, Incheon. Shared with NLO Rescue CRO Team.
+                  <a
+                    href="https://rescue.rcj.cloud/events/2026/RoboCup2026/award"
+                    >Award list</a
+                  >
+                </li>
+                <li>
+                  <strong>15th of 26 · Rescue Line final ranking</strong
+                  >RoboCupJunior Internationals, Incheon.
+                  <a
+                    href="https://rescue.rcj.cloud/events/2026/Scores/RCJ2026_Final-Ranking_Line.pdf"
+                    >Official scores</a
+                  >
+                </li>
+                <li>
+                  <strong>1st · Rescue Line</strong>RoboCupJunior India
+                  Nationals.
+                  <a
+                    href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#doc-poster"
+                    >Team poster</a
+                  >
+                </li>
+              </ul>
+            </details>
+            <details>
+              <summary>
+                <span>2025</span
+                ><span class="summary-label">System Override</span>
+              </summary>
+              <ul>
+                <li>
+                  <strong>1st · U19 Rescue Line, international teams</strong
+                  >RoboCup Singapore Open.
+                  <a
+                    href="https://2025.robocupsg.org/wp-content/2025/Results/2A.%20RoboCup_SG_Open_2025_Award_Junior_Rescue.pdf#page=2"
+                    >Official results</a
+                  >
+                </li>
+                <li>
+                  <strong
+                    >Best Team Description Paper · Secondary Rescue Line</strong
+                  >RoboCup Asia-Pacific, Abu Dhabi.
+                  <a
+                    href="https://2025.robocupap.org/wp-content/2025/Results/3.%20RCAP2025_Award_Junior_Rescue.pdf#page=2"
+                    >Award list</a
+                  >
+                </li>
+                <li>
+                  <strong>Influencer Award · RoboCupJunior</strong>RoboCup
+                  Singapore Open.
+                  <a
+                    href="https://2025.robocupsg.org/wp-content/2025/Results/8A.%20RoboCup_SG_Open_2025_Award_Influencer.pdf"
+                    >Award list</a
+                  >
+                </li>
+                <li>
+                  <strong>2nd · Rescue Line</strong>RoboCupJunior India
+                  Nationals.
+                  <a
+                    href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#doc-poster"
+                    >Team poster</a
+                  >
+                </li>
+              </ul>
+            </details>
+            <details>
+              <summary>
+                <span>2024</span><span class="summary-label">QuadreX</span>
+              </summary>
+              <ul>
+                <li>
+                  <strong>1st · Secondary Rescue Line</strong>RoboCup
+                  Asia-Pacific, Qingdao.
+                  <a
+                    href="https://qingdao2024.robocupap.org/wp-content/2024/5A.RCAP2024_Award_Junior_Rescue.pdf#page=2"
+                    >Official results</a
+                  >
+                </li>
+                <li>
+                  <strong>Influencer Award · Secondary Rescue</strong>RoboCup
+                  Asia-Pacific, Qingdao.
+                  <a
+                    href="https://qingdao2024.robocupap.org/wp-content/2024/9A.RCAP2024_Award_Influencer.pdf"
+                    >Award list</a
+                  >
+                </li>
+                <li>
+                  <strong>2nd at Nationals · Bronze at Regionals</strong
+                  >RoboCupJunior India, Rescue Line.
+                  <a
+                    href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#doc-poster"
+                    >Team poster</a
+                  >
+                </li>
+              </ul>
+            </details>
+            <details>
+              <summary>
+                <span>2023</span><span class="summary-label">QuadreX</span>
+              </summary>
+              <ul>
+                <li>
+                  <strong>1st · Primary Rescue Line</strong>RoboCup
+                  Asia-Pacific, PyeongChang, South Korea.
+                  <a
+                    href="https://2023.robocupap.org/wp-content/uploads/results/RCAP2023_Award_Junior_Rescue.pdf#page=2"
+                    >Official results</a
+                  >
+                </li>
+              </ul>
+            </details>
           </div>
-          <div class="about-text">
-            <p class="intro">
-              I started with LEGO EV3 in Grade 6. By 2026, the parts I was
-              sketching in Fusion 360 were on a robot competing in South Korea.
-            </p>
-            <p>
-              I’m a high-school student in India and have captained QuadreX and
-              System Override. My main jobs are mechanical design, electronics
-              and hardware integration. For our latest competition build, I also
-              collected training images, helped train the vision model and
-              documented what we changed.
-            </p>
-            <p>
-              I’m looking for hands-on workshops, internships and research
-              projects in robotics, electronics and autonomous navigation. I’m
-              especially interested in the point where a design that works on a
-              bench meets a real floor.
-            </p>
-            <p>
-              <a class="text-link" href="https://github.com/ayaan2010suri84-sketch"
-                >My GitHub profile</a
+        </div>
+      </section>
+
+      <section
+        id="about"
+        class="section wrap about-layout"
+        aria-labelledby="about-title"
+      >
+        <div>
+          <h2 id="about-title">How I started</h2>
+          <figure class="about-figure">
+            <img
+              src="assets/tread-tests.webp"
+              width="1100"
+              height="825"
+              loading="lazy"
+              alt="My team’s wheel tests with the twelve pairs labelled A1 to C4."
+            />
+            <figcaption>
+              We picked A1 for the front and A3 for the back.
+              <a href="projects/system-override/#wheels"
+                >How I made the tyres</a
               >
-            </p>
-            <div class="tool-list" aria-label="Tools I use">
-              <span>Fusion 360</span><span>OpenMV</span
-              ><span>Raspberry Pi Pico</span><span>Edge Impulse</span
-              ><span>3D printing</span>
-            </div>
-          </div>
-        </section>
-      </div>
-      <!-- Project notes stay in the document so their direct links also work offline. -->
-      <div id="case-notes">
-        <article id="project-system-override" class="case wrap" data-case>
-          <a href="#projects" class="back-link">All projects</a>
-          <p class="eyebrow">
-            <span class="rule"></span>2026 · RoboCupJunior Rescue Line
+            </figcaption>
+          </figure>
+        </div>
+        <div class="about-text">
+          <p class="intro">
+            I’m Ayaan, a high-school student in India. I started with LEGO
+            Mindstorms EV3 in Grade 6. My first competition was the World Robot
+            Olympiad, where I competed at the regional and national levels.
           </p>
-          <h2 tabindex="-1">System Override<span class="orange">.</span></h2>
-          <p class="case-lede">
-            We built a robot small enough to fit inside a 17 cm cube, with one
-            camera watching the line and another looking for rescue balls.
+          <p>
+            I taught myself CAD and 3D printing by watching videos online. I
+            saved up my pocket money for a 3D printer, so I could design a part
+            in Fusion 360, print it and see for myself whether it fit.
           </p>
-          <div class="case-facts">
-            <div>
-              <span>My role</span
-              ><strong>Captain, CAD &amp; electronics</strong>
-            </div>
-            <div>
-              <span>Controllers</span
-              ><strong>OpenMV H7 Plus × 2, Pico 2 W</strong>
-            </div>
-            <div><span>Weight</span><strong>About 1.6 kg</strong></div>
-          </div>
-          <div class="case-columns">
-            <div>
-              <h3>What I built</h3>
-              <p>
-                I designed the printed chassis and mounts in Fusion 360,
-                integrated the electronics and collected images for the
-                rescue-ball detector. Tanash led the software. We trained the
-                Edge Impulse FOMO model on more than 4,000 labelled images.
-              </p>
-              <h3>What changed after testing</h3>
-              <p>
-                We tried six base layouts. Moving the downward camera to the
-                centre gave us a better view of the line through turns. Our
-                first silicone treads tore after a few days. Harder silicone
-                lasted longer but lost grip, so we tested different mixes and
-                tread shapes on ramps and speed bumps.
-              </p>
-              <h3>From seeing to picking up</h3>
-              <p>
-                The forward camera finds a rescue ball. Two small N20 motors
-                close the claws independently, and a servo lifts the arm.
-                Conductive contacts in the claws help distinguish a metallic
-                ball after pickup. The Pico reads the distance, colour and
-                orientation sensors.
-              </p>
-            </div>
-            <figure class="doc-photo">
-              <img
-                src="assets/cad-2026.webp"
-                width="902"
-                height="920"
-                alt="Fusion 360 assembly of the robot, showing the chassis, wheels and upper frame."
-                loading="lazy"
-              />
-              <figcaption>
-                Fusion 360 assembly from our 2026 team description paper.
-              </figcaption>
-            </figure>
-          </div>
-          <div class="evidence-pair">
-            <figure>
-              <img
-                src="assets/chassis-tests.webp"
-                alt="Six different chassis plates arranged side by side."
-                loading="lazy"
-              />
-              <figcaption>Six printed base layouts we compared.</figcaption>
-            </figure>
-            <figure>
-              <img
-                src="assets/tread-tests.webp"
-                alt="A grid of experimental wheels with different hubs, treads and silicone colours."
-                loading="lazy"
-              />
-              <figcaption>Wheel designs from our traction tests.</figcaption>
-            </figure>
-          </div>
-          <div class="source-box">
-            <h3>Engineering record</h3>
-            <div class="resource-row">
-              <a
-                href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#doc-tdp_pdf_optional"
-                >Team description paper</a
-              ><a
-                href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#doc-poster"
-                >Poster</a
-              ><a
-                href="https://robocup-junior.github.io/rcj-rescue-docs-site/files/2026/L24/bom.pdf"
-                >Bill of materials</a
-              ><a
-                href="https://github.com/robocup-junior/rcj-rescue-docs-site/releases/download/assets-2026/2026-L24-source_code.zip"
-                >Team source code (ZIP)</a
-              ><a href="#films">Competition films</a>
-            </div>
-          </div>
-        </article>
-        <article id="project-liftease" class="case wrap" data-case>
-          <a class="back-link" href="#projects">All projects</a>
-          <p class="eyebrow">
-            <span class="rule"></span>Assistive robotics · Team capstone
+          <p>
+            One of the things I ended up printing was a mould. I wanted to make
+            my own silicone wheels for RoboCup. The first treads tore within a
+            few days. When I tried harder silicone, the tyres lasted longer but
+            lost grip. The photo shows how many versions we tried.
           </p>
-          <h2 tabindex="-1">LiftEase<span class="orange">.</span></h2>
-          <p class="case-lede">
-            How could someone move a water bottle or a meal from room to room
-            when both carrying it and reaching down for it are difficult?
+          <p>
+            I’ve captained Team System Override since October 2022. I also
+            captained QuadreX. I lead hardware, electronics and CAD for System
+            Override and for LiftEase, our school project.
           </p>
-          <div class="case-facts">
-            <div><span>Use</span><strong>Indoor carrying</strong></div>
-            <div><span>Tray height target</span><strong>1–3 ft</strong></div>
-            <div>
-              <span>Payload design target</span><strong>Up to 20 kg</strong>
-            </div>
-          </div>
-          <div class="case-columns">
-            <div>
-              <h3>The idea</h3>
-              <p>
-                Our team designed LiftEase, also called SAHARA, as a mobile tray
-                for older adults. The user starts the robot with a remote. A
-                camera tracks the person as they move, and the tray can rise so
-                the user can reach a carried item.
-              </p>
-              <h3>Two engineering questions</h3>
-              <p>
-                The platform needs to follow one person indoors and keep the
-                load stable while the tray changes height. A turn with the tray
-                raised is a different stability problem from the same turn with
-                the load near the floor.
-              </p>
-              <h3>What I’d measure next</h3>
-              <p>
-                I’d start with known weights and record how tray height and load
-                position affect stability. For usability, our brief proposes
-                observing which items people move, how often they bend and which
-                tray heights feel comfortable. Reducing the effort of everyday
-                carrying is the aim.
-              </p>
-            </div>
-            <figure class="doc-photo concept">
-              <img
-                src="assets/liftease-sketch.webp"
-                alt="Concept drawing showing two target positions for the lifting tray."
-                width="1200"
-                height="720"
-                loading="lazy"
-              />
-              <figcaption>
-                Tray-height concept sketch. The dimensions are design targets.
-              </figcaption>
-            </figure>
-          </div>
-          <div class="source-box">
-            <h3>Project brief</h3>
-            <p>
-              Our one-page brief sets out the problem, background research and
-              proposed user interviews.
-            </p>
-            <a
-              class="text-link"
-              href="assets/liftease-brief.pdf"
-              download="LiftEase_Problem_Brief.pdf"
-              >Download the brief (PDF)</a
-            >
-          </div>
-        </article>
-        <article id="project-quadrex" class="case wrap" data-case>
-          <a class="back-link" href="#projects">All projects</a>
-          <p class="eyebrow">
-            <span class="rule"></span>2022–2024 · RoboCupJunior
+          <p>
+            I’m looking for workshops, internships and research projects where I
+            can build and test hardware, especially in robotics and electronics.
           </p>
-          <h2 tabindex="-1">QuadreX<span class="orange">.</span></h2>
-          <p class="case-lede">
-            My first competition robots started with LEGO EV3. Over three
-            seasons, we added new sensors, a second controller and a camera.
-          </p>
-          <div class="case-facts">
-            <div>
-              <span>My role</span><strong>Captain &amp; hardware lead</strong>
-            </div>
-            <div><span>2023</span><strong>RCAP Primary · 1st</strong></div>
-            <div><span>2024</span><strong>RCAP Secondary · 1st</strong></div>
-          </div>
-          <div class="case-columns">
-            <div>
-              <h3>Connecting the controllers</h3>
-              <p>
-                The EV3 handled the drive base. Adding an Arduino let us read
-                more sensors. By 2024, we were using colour sensors for the
-                line, ultrasonic sensors for distance and an OpenMV camera to
-                identify objects in the rescue area.
-              </p>
-              <h3>My part in the rescue zone</h3>
-              <p>
-                I managed the hardware and programmed the EV3 behaviour for
-                evacuation. The robot had to find a ball, get the pickup
-                mechanism around it, carry it to a drop-off point and let go.
-                The sequence depended on the arm and the sensors working
-                together.
-              </p>
-            </div>
-            <figure class="doc-photo">
-              <img
-                src="assets/robot-2024.webp"
-                alt="The 2024 QuadreX robot with its exposed wiring and pickup mechanism."
-                width="384"
-                height="288"
-                loading="lazy"
-              />
-              <figcaption>Our 2024 Rescue Line build.</figcaption>
-            </figure>
-          </div>
-          <div class="source-box">
-            <h3>Team archive</h3>
-            <div class="resource-row">
-              <a href="https://quadrex.godaddysites.com/"
-                >QuadreX’s 2024 project site</a
-              ><a href="#robot-2022">See all five robot generations</a
-              ><a
-                href="https://qingdao2024.robocupap.org/wp-content/2024/5A.RCAP2024_Award_Junior_Rescue.pdf#page=2"
-                >Qingdao results</a
-              >
-            </div>
-          </div>
-        </article>
-        <article id="project-rc-car" class="case wrap" data-case>
-          <a class="back-link" href="#projects">All projects</a>
-          <p class="eyebrow">
-            <span class="rule"></span>Electronics · Control design
-          </p>
-          <h2 tabindex="-1">Four-motor RC car<span class="orange">.</span></h2>
-          <p class="case-lede">
-            A two-joystick remote, a wireless link and four drive motors
-            controlled in left and right pairs.
-          </p>
-          <div class="case-facts">
-            <div>
-              <span>Vehicle controller</span><strong>Teensy 4.1</strong>
-            </div>
-            <div>
-              <span>Radio link</span><strong>Two XIAO boards · ESP-NOW</strong>
-            </div>
-            <div><span>Stage</span><strong>Draft control sketches</strong></div>
-          </div>
-          <div class="reading">
-            <h3>How I want it to drive</h3>
-            <p>
-              One joystick steers and the other controls acceleration. A switch
-              selects normal, sport or reverse. The Arduino Nano reads the
-              remote, and the Teensy controls the motor driver on each side of
-              the car.
-            </p>
-            <h3>What still needs testing</h3>
-            <p>
-              The four draft sketches cover the remote, both radio boards and
-              the vehicle controller. The next bench checks are steering
-              direction, motor response and whether the drive stops when the
-              remote link drops.
-            </p>
-            <div class="source-box">
-              <h3>Firmware draft</h3>
-              <p>
-                These AI-assisted Arduino sketches are a starting point for
-                hardware testing. The pins and receiver address still need to
-                match the physical build.
-              </p>
-              <a
-                class="text-link"
-                href="assets/rc-car-sketches.zip"
-                download="RC_Car_Arduino_Sketches.zip"
-                >Download the four sketches (ZIP)</a
-              >
-            </div>
-          </div>
-        </article>
-        <article id="project-next-build" class="case wrap" data-case>
-          <a class="back-link" href="#projects">All projects</a>
-          <p class="eyebrow">
-            <span class="rule"></span>2027 season · Design in progress
-          </p>
-          <h2 tabindex="-1">
-            Next Rescue Line robot<span class="orange">.</span>
-          </h2>
-          <p class="case-lede">
-            Our last build raised two questions for me. How quickly can the
-            robot adjust its steering after the camera sees a turn, and how hot
-            does the motor driver get over a full run?
-          </p>
-          <div class="reading">
-            <h3>What I’m changing</h3>
-            <p>
-              I’m planning to try a Raspberry Pi 5, an IMX219 camera and OpenCV
-              for line tracking. The mechanical plan keeps the compact chassis,
-              four GA25 motors and silicone wheels. I also want easier access to
-              the wiring and a drive stage with more current headroom.
-            </p>
-            <h3>How I’d compare it</h3>
-            <p>
-              I want to record camera-to-steering delay, missed turns and driver
-              temperature over repeated runs on the same course. That would make
-              it easier to see which change actually helps.
-            </p>
-            <div class="source-box">
-              <a class="text-link" href="#project-system-override"
-                >Read about the 2026 baseline</a
-              >
-            </div>
-          </div>
-        </article>
-      </div>
+          <a class="text-link" href="https://github.com/ayaan2010suri84-sketch"
+            >My GitHub profile <span class="out" aria-hidden="true">→</span></a
+          >
+        </div>
+      </section>
     </main>
     <footer>
       <div class="wrap footer-inner">
-        <span><b>Ayaan Suri</b> · Maker portfolio</span
-        ><a href="#home">Back to home</a>
+        <a href="#home">Ayaan Suri</a>
+        <a href="https://github.com/ayaan2010suri84-sketch"
+          >GitHub <span class="out" aria-hidden="true">→</span></a
+        >
+        <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
       </div>
     </footer>
   </body>

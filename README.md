@@ -1,17 +1,24 @@
-# Ayaan Suri’s maker portfolio
+# Ayaan Suri · Maker portfolio
 
-I build autonomous rescue robots and lead hardware and CAD for System Override. This site documents my team’s RoboCup builds from 2022 to 2026, our design decisions and competition footage, and our LiftEase assistive robotics project.
+I got my start in robotics at the World Robot Olympiad. I’ve been captain of Team System Override since October 2022, and I lead hardware, electronics and CAD for both System Override and LiftEase.
 
-[Open the portfolio](https://ayaan2010suri84-sketch.github.io/) · [Watch the competition reel](https://ayaan2010suri84-sketch.github.io/#films) · [See competition results](https://ayaan2010suri84-sketch.github.io/#awards)
+[Portfolio](https://ayaan2010suri84-sketch.github.io/) · [Robot archive](https://ayaan2010suri84-sketch.github.io/#robots) · [RoboCup videos](https://ayaan2010suri84-sketch.github.io/#films) · [Awards](https://ayaan2010suri84-sketch.github.io/#awards)
 
-| Project | What’s inside |
-| --- | --- |
-| [System Override](https://ayaan2010suri84-sketch.github.io/#project-system-override) | The 2026 Rescue Line robot, CAD, wheel tests and team documentation |
-| [LiftEase](https://ayaan2010suri84-sketch.github.io/#project-liftease) | Our person-following cart, adjustable tray and [design brief](assets/liftease-brief.pdf) |
-| [QuadreX](https://ayaan2010suri84-sketch.github.io/#project-quadrex) | Three generations of LEGO EV3-based rescue robots |
-| [Four-motor RC car](projects/rc-car/) | Teensy, XIAO and Arduino sketches prepared for bench testing |
-| [Next Rescue Line build](https://ayaan2010suri84-sketch.github.io/#project-next-build) | My test plan for a Raspberry Pi 5 and OpenCV |
+## Projects
+
+- [System Override](https://ayaan2010suri84-sketch.github.io/projects/system-override/) — my Rescue Line chassis, electronics, custom silicone wheels and team documentation
+- [LiftEase](https://ayaan2010suri84-sketch.github.io/projects/liftease/) — our team’s assistive robot and [problem brief](assets/liftease-brief.pdf)
+- [QuadreX](https://ayaan2010suri84-sketch.github.io/projects/quadrex/) — our EV3, Arduino and OpenMV builds
+- [Four-motor RC car](https://ayaan2010suri84-sketch.github.io/projects/rc-car/) — [draft Arduino sketches](projects/rc-car/)
+
+## Planned builds
+
+- [Custom flight controller](https://ayaan2010suri84-sketch.github.io/projects/flight-controller/) — I want to design a board that can tell which way it’s tilted.
+- [RC F1 car](https://ayaan2010suri84-sketch.github.io/projects/rc-f1-car/) — I’ll start with the suspension and see how the wheels move over bumps.
+- [My first PCB](https://ayaan2010suri84-sketch.github.io/projects/pcb-design/) — I want to learn how to turn my sensor wiring into a printed circuit board.
+- [SAHARA, my own version](https://ayaan2010suri84-sketch.github.io/projects/sahara/) — I want to redesign the base of our LiftEase robot and test how it turns with a raised tray.
+- [Next Rescue Line robot](https://ayaan2010suri84-sketch.github.io/projects/next-build/) — I’m planning a Raspberry Pi 5 build to compare how quickly the robot reacts to turns.
 
 ## Editing the site
 
-The homepage and project pages live in `index.html`. The `assets/` folder holds the photographs, film, project downloads and fonts. GitHub Pages publishes the root of the `main` branch.
+The homepage is in `index.html`. Each project has its own page in `projects/`. The photos, video and downloads are in `assets/`. GitHub Pages serves the root of the `main` branch.

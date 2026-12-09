@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Custom flight controller · Ayaan Suri</title>
+    <meta
+      name="description"
+      content="I want to design my own flight controller. The first test I have in mind is to hold the board at a known angle and see how close its reading gets."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Custom flight controller · Ayaan Suri" />
+    <meta
+      property="og:description"
+      content="I want to design my own flight controller. The first test I have in mind is to hold the board at a known angle and see how close its reading gets."
+    />
+    <meta
+      property="og:image"
+      content="https://ayaan2010suri84-sketch.github.io/assets/profile-cover.png"
+    />
+    <link
+      rel="canonical"
+      href="https://ayaan2010suri84-sketch.github.io/projects/flight-controller/"
+    />
+    <link rel="icon" type="image/png" href="../../assets/mark.png" />
+    <link rel="stylesheet" href="../../style.css" />
+    <script defer src="../../sketches.js"></script>
+  </head>
+  <body id="home">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap nav-inner">
+        <a class="brand" href="../../" aria-label="Ayaan Suri, homepage"
+          ><span class="monogram" aria-hidden="true">AS</span
+          ><span>Maker portfolio</span></a
+        >
+        <nav aria-label="Portfolio">
+          <a href="../../#projects" aria-current="page">Projects</a>
+          <a href="../../#robots">Robots</a>
+          <a href="../../#films">Videos</a>
+          <a href="../../#awards">Awards</a>
+          <a href="../../#about">About</a>
+        </nav>
+        <a class="git-link" href="https://github.com/ayaan2010suri84-sketch"
+          >GitHub <span class="out" aria-hidden="true">→</span></a
+        >
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <article class="case wrap">
+        <a href="../../#projects" class="back-link"
+          ><span aria-hidden="true">←</span> All projects</a
+        >
+        <header class="case-title">
+          <p class="eyebrow">
+            <span class="rule"></span>Planned build · Electronics
+          </p>
+          <h1>Custom flight controller</h1>
+          <p class="case-lede">
+            I want to design my own flight controller. The first test I have in
+            mind is to hold the board at a known angle and see how close its
+            reading gets.
+          </p>
+        </header>
+        <div class="case-columns">
+          <div class="words">
+            <h2>Where I’d start</h2>
+            <p>
+              On our Rescue Line robot, I can watch the chassis tilt when it
+              reaches a ramp. With a flight controller, I want to see how
+              closely the sensor readings match the way I’m actually holding the
+              board.
+            </p>
+            <p>
+              I’d start with an accelerometer and a gyroscope on my desk. I’d
+              like to tilt the board forwards and sideways and have a horizon on
+              my laptop follow the movement.
+            </p>
+            <h2>What I’d check</h2>
+            <p>
+              If I put the board back on a flat table, does the horizon return
+              to level? If I leave it there, how much does the angle drift?
+              Those are the first two things I’d want to measure before
+              designing the PCB.
+            </p>
+          </div>
+          <figure class="concept-demo" data-demo="horizon" hidden>
+            <canvas
+              width="1000"
+              height="620"
+              role="img"
+              aria-label="Illustration of an artificial horizon driven by the pitch and roll sliders."
+            ></canvas>
+            <figcaption>
+              The display I’d like to build. Try changing pitch and roll with
+              the sliders.
+            </figcaption>
+            <div class="controls">
+              <label for="pitch">Pitch</label>
+              <input
+                type="range"
+                id="pitch"
+                min="-30"
+                max="30"
+                value="8"
+                data-unit="°"
+              />
+              <output for="pitch">8°</output><label for="roll">Roll</label>
+              <input
+                type="range"
+                id="roll"
+                min="-45"
+                max="45"
+                value="-18"
+                data-unit="°"
+              />
+              <output for="roll">-18°</output>
+            </div>
+          </figure>
+        </div>
+        <div class="next">
+          <a href="../pcb-design/"
+            >How I plan to learn PCB design <span aria-hidden="true">→</span></a
+          >
+        </div>
+      </article>
+    </main>
+    <footer>
+      <div class="wrap footer-inner">
+        <a href="../../">Ayaan Suri</a>
+        <a href="https://github.com/ayaan2010suri84-sketch"
+          >GitHub <span class="out" aria-hidden="true">→</span></a
+        >
+        <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
+  </body>
+</html>

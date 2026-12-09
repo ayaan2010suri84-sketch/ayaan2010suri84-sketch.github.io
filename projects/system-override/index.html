@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>System Override · Ayaan Suri</title>
+    <meta
+      name="description"
+      content="Our robot has to follow a black line, climb ramps, then find and pick up balls in a rescue area. My part starts with figuring out where everything will fit."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="System Override · Ayaan Suri" />
+    <meta
+      property="og:description"
+      content="Our robot has to follow a black line, climb ramps, then find and pick up balls in a rescue area. My part starts with figuring out where everything will fit."
+    />
+    <meta
+      property="og:image"
+      content="https://ayaan2010suri84-sketch.github.io/assets/profile-cover.png"
+    />
+    <link
+      rel="canonical"
+      href="https://ayaan2010suri84-sketch.github.io/projects/system-override/"
+    />
+    <link rel="icon" type="image/png" href="../../assets/mark.png" />
+    <link rel="stylesheet" href="../../style.css" />
+  </head>
+  <body id="home">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap nav-inner">
+        <a class="brand" href="../../" aria-label="Ayaan Suri, homepage"
+          ><span class="monogram" aria-hidden="true">AS</span
+          ><span>Maker portfolio</span></a
+        >
+        <nav aria-label="Portfolio">
+          <a href="../../#projects" aria-current="page">Projects</a>
+          <a href="../../#robots">Robots</a>
+          <a href="../../#films">Videos</a>
+          <a href="../../#awards">Awards</a>
+          <a href="../../#about">About</a>
+        </nav>
+        <a class="git-link" href="https://github.com/ayaan2010suri84-sketch"
+          >GitHub <span class="out" aria-hidden="true">→</span></a
+        >
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <article class="case wrap">
+        <a href="../../#projects" class="back-link"
+          ><span aria-hidden="true">←</span> All projects</a
+        >
+        <header class="case-title">
+          <p class="eyebrow">
+            <span class="rule"></span>RoboCupJunior · Rescue Line
+          </p>
+          <h1>System Override</h1>
+          <p class="case-lede">
+            Our robot has to follow a black line, climb ramps, then find and
+            pick up balls in a rescue area. My part starts with figuring out
+            where everything will fit.
+          </p>
+        </header>
+        <dl class="case-facts">
+          <div>
+            <dt>Team captain</dt>
+            <dd>Since October 2022</dd>
+          </div>
+          <div>
+            <dt>I lead</dt>
+            <dd>Hardware, electronics and CAD</dd>
+          </div>
+          <div>
+            <dt>2026 robot</dt>
+            <dd>17 cm on each side · 1.6 kg</dd>
+          </div>
+        </dl>
+        <div class="case-columns">
+          <div class="words">
+            <h2>Fitting it all in</h2>
+            <p>
+              For our 2026 RoboCupJunior Rescue Line robot, I designed the
+              chassis and mounts in Fusion 360, printed the parts and wired the
+              electronics. Tanash led the programming.
+            </p>
+            <p>
+              We had to fit four drive motors, a lifting arm, two cameras and
+              all the wiring into a 17 cm cube. We tried six layouts for the
+              base. Moving the downward-facing camera to the centre gave us a
+              better view of the line through turns.
+            </p>
+            <h2>One camera for each job</h2>
+            <p>
+              One OpenMV H7 Plus watches the line. The other looks for rescue
+              balls. I collected training images and helped train our detector
+              in Edge Impulse. We used more than 4,000 labelled images.
+            </p>
+            <p>
+              The Pico 2 W reads our sensors. When the robot reaches a ball, two
+              small motors close the claws independently and a servo lifts the
+              arm.
+            </p>
+          </div>
+          <figure class="doc-photo cad">
+            <img
+              src="../../assets/cad-2026.webp"
+              alt="Fusion 360 assembly of the chassis, wheels and top handle."
+            />
+            <figcaption>My Fusion 360 model of the 2026 chassis.</figcaption>
+          </figure>
+        </div>
+        <section class="wheel-story" id="wheels">
+          <h2>Learning to make my own wheels</h2>
+          <div class="story-columns">
+            <p>
+              I taught myself to cast silicone tyres using two-piece moulds I 3D
+              printed in PLA. Our first batch used LSR110. It gripped well, but
+              the treads tore within days. LSR140 held up better and slipped
+              more.
+            </p>
+            <p>
+              We tried different mixes and tread patterns on ramps and speed
+              bumps. The best combination we found used two different shapes. In
+              the photo, A1 went on the front and A3 went on the back.
+            </p>
+          </div>
+          <div class="evidence-pair">
+            <figure class="doc-photo">
+              <img
+                src="../../assets/tread-tests.webp"
+                alt="Twelve pairs of experimental wheels arranged by row and column."
+              />
+              <figcaption>
+                The 12 wheel designs we compared. Look at the two pairs in
+                column A, rows 1 and 3.
+              </figcaption>
+            </figure>
+            <figure class="doc-photo">
+              <img
+                src="../../assets/chassis-tests.webp"
+                alt="Six printed base plates in three rows, with different component cutouts."
+              />
+              <figcaption>
+                Six base plates we tried while finding space for the cameras and
+                arm.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <div class="result-line">
+          <h2>Incheon, 2026</h2>
+          <p>
+            We finished 15th in Rescue Line. In the separate SuperTeam event, we
+            teamed up with NLO Rescue CRO Team and won first place.
+            <a href="../../#awards">Official results</a>
+          </p>
+        </div>
+        <div class="source-box">
+          <h2>Our team documents</h2>
+          <div class="resource-row">
+            <a
+              href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#doc-tdp_pdf_optional"
+              >Team description paper</a
+            ><a
+              href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#doc-poster"
+              >Poster</a
+            ><a
+              href="https://robocup-junior.github.io/rcj-rescue-docs-site/files/2026/L24/bom.pdf"
+              >Bill of materials</a
+            ><a
+              href="https://github.com/robocup-junior/rcj-rescue-docs-site/releases/download/assets-2026/2026-L24-source_code.zip"
+              >Team source code (ZIP)</a
+            ><a href="../../#films">Competition films</a>
+          </div>
+        </div>
+
+        <div class="next">
+          <a href="../next-build/"
+            >What I want to change next season
+            <span aria-hidden="true">→</span></a
+          >
+        </div>
+      </article>
+    </main>
+    <footer>
+      <div class="wrap footer-inner">
+        <a href="../../">Ayaan Suri</a>
+        <a href="https://github.com/ayaan2010suri84-sketch"
+          >GitHub <span class="out" aria-hidden="true">→</span></a
+        >
+        <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,148 +1,119 @@
 (() => {
-  const home = document.querySelector("[data-home]");
-  const cases = [...document.querySelectorAll("[data-case]")];
-  const tabs = [...document.querySelectorAll("[data-year]")];
-  const panels = [...document.querySelectorAll("[data-generation]")];
-  const video = document.getElementById("reel");
-  const baseTitle = document.title;
-  let activeYear = "2026";
+  // Keep project links from the first version of the site working.
+  const legacyPages = new Map([
+    ["#project-system-override", "system-override"],
+    ["#project-liftease", "liftease"],
+    ["#project-quadrex", "quadrex"],
+    ["#project-rc-car", "rc-car"],
+    ["#project-next-build", "next-build"],
+  ]);
+  const tabs = Array.from(document.querySelectorAll("[data-year]"));
+  const panels = Array.from(document.querySelectorAll("[data-generation]"));
+  const reel = document.getElementById("reel");
+  const views = document.querySelector(".view-switch");
+  const viewButtons = views.querySelectorAll("button");
+  views.hidden = false;
+
+  for (const button of viewButtons) {
+    button.addEventListener("click", () => {
+      for (const option of viewButtons) {
+        const selected = option === button;
+        option.setAttribute("aria-pressed", String(selected));
+        document.getElementById(option.getAttribute("aria-controls")).hidden =
+          !selected;
+      }
+    });
+  }
 
   document.querySelector(".year-tabs").setAttribute("role", "tablist");
   for (const tab of tabs) {
     const year = tab.dataset.year;
-    tab.id = `tab-${year}`;
+    tab.id = "tab-" + year;
     tab.setAttribute("role", "tab");
-    tab.setAttribute("aria-controls", `robot-${year}`);
+    tab.setAttribute("aria-controls", "robot-" + year);
   }
   for (const panel of panels) {
     panel.setAttribute("role", "tabpanel");
-    panel.setAttribute("aria-labelledby", `tab-${panel.dataset.generation}`);
+    panel.setAttribute("aria-labelledby", "tab-" + panel.dataset.generation);
     panel.tabIndex = 0;
   }
 
   function selectYear(year) {
-    activeYear = year;
     for (const tab of tabs) {
       const selected = tab.dataset.year === year;
       tab.setAttribute("aria-selected", String(selected));
       tab.tabIndex = selected ? 0 : -1;
     }
-    panels.forEach((panel) => {
+    for (const panel of panels)
       panel.hidden = panel.dataset.generation !== year;
-    });
   }
 
-  function renderRoute(initial = false) {
-    const id = location.hash.slice(1);
-    const selectedCase = cases.find((project) => project.id === id);
-    const selectedPanel = panels.find((panel) => panel.id === id);
-    const wasInCase = home.hidden;
-    home.hidden = Boolean(selectedCase);
-    for (const project of cases) project.hidden = project !== selectedCase;
-    selectYear(selectedPanel ? selectedPanel.dataset.generation : activeYear);
-    const caseTitle = selectedCase?.querySelector("h2");
-    document.title = caseTitle
-      ? `${caseTitle.textContent.trim().replace(/\s+/g, " ").replace(/\.$/, "")} · Ayaan Suri`
-      : baseTitle;
-    const navSection = selectedCase
-      ? "projects"
-      : selectedPanel
-        ? "robots"
-        : id;
+  function markSection(hash) {
     for (const link of document.querySelectorAll("nav a")) {
-      if (link.hash === `#${navSection}`)
-        link.setAttribute("aria-current", "location");
+      if (link.hash === hash) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     }
-    if (selectedCase) {
-      video.pause();
-      window.scrollTo(0, 0);
-      caseTitle.setAttribute("aria-level", "1");
-      caseTitle.focus({ preventScroll: true });
+  }
+
+  function followLink() {
+    const project = legacyPages.get(location.hash);
+    if (project) {
+      location.replace("projects/" + project + "/");
       return;
     }
-    if (!id || id === "home") {
-      if (!initial) window.scrollTo(0, 0);
-      return;
+    const yearTab = tabs.find((tab) => tab.hash === location.hash);
+    if (yearTab) {
+      selectYear(yearTab.dataset.year);
+      document.getElementById("robots").scrollIntoView();
     }
-    const target = selectedPanel
-      ? document.getElementById("robots")
-      : document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ block: "start" });
-      if (wasInCase || id === "main") {
-        target.tabIndex = -1;
-        target.focus({ preventScroll: true });
-      }
-    }
+    const section = location.hash === "#plans" ? "#projects" : location.hash;
+    markSection(yearTab ? "#robots" : section);
   }
 
   function activateTab(tab) {
     selectYear(tab.dataset.year);
-    if (location.hash !== tab.hash) {
-      try {
-        history.pushState(null, "", tab.hash);
-      } catch {
-        location.hash = tab.hash;
-      }
-    }
-    document.querySelectorAll("nav a").forEach((link) => {
-      if (link.hash === "#robots")
-        link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    });
+    markSection("#robots");
+    if (location.hash !== tab.hash) history.pushState(null, "", tab.hash);
   }
+
+  function isPlainClick(event) {
+    return (
+      event.button === 0 &&
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.shiftKey &&
+      !event.altKey
+    );
+  }
+
   tabs.forEach((tab, index) => {
     tab.addEventListener("click", (event) => {
-      if (
-        event.button !== 0 ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey
-      )
-        return;
+      if (!isPlainClick(event)) return;
       event.preventDefault();
       activateTab(tab);
     });
     tab.addEventListener("keydown", (event) => {
-      let next;
-      switch (event.key) {
-        case "ArrowLeft":
-          next = (index + tabs.length - 1) % tabs.length;
-          break;
-        case "ArrowRight":
-          next = (index + 1) % tabs.length;
-          break;
-        case "Home":
-          next = 0;
-          break;
-        case "End":
-          next = tabs.length - 1;
-          break;
-        default:
-          return;
-      }
+      const endpoints = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      };
+      if (!Object.hasOwn(endpoints, event.key)) return;
       event.preventDefault();
-      tabs[next].focus();
-      activateTab(tabs[next]);
+      const next = tabs[endpoints[event.key]];
+      next.focus();
+      activateTab(next);
     });
   });
-  document.querySelectorAll("[data-watch]").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      if (
-        event.button === 0 &&
-        !event.metaKey &&
-        !event.ctrlKey &&
-        !event.shiftKey &&
-        !event.altKey
-      ) {
-        video.play().catch(() => {
-          /* Native controls remain available. */
-        });
-      }
-    });
+  document.querySelector("[data-watch]").addEventListener("click", (event) => {
+    if (isPlainClick(event)) {
+      reel.play().catch(() => {
+        // The native controls also work when autoplay is disabled.
+      });
+    }
   });
-  window.addEventListener("hashchange", () => renderRoute());
-  renderRoute(true);
+  selectYear("2026");
+  followLink();
+  window.addEventListener("hashchange", followLink);
 })();
