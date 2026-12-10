@@ -28,25 +28,53 @@
     <h1>System Override</h1><p class="case-summary">School robotics team founded in October 2024.</p>
     <p class="case-intro">We build autonomous robots for RoboCupJunior Rescue Line.</p>
   </header>
-  <figure class="media feature">
+  <figure class="media feature contain">
   <div class="image-frame"><img src="../../assets/incheon-robot.webp" alt="The 2026 System Override robot with its front claws and silicone tyres." loading="lazy"></div>
   <figcaption>Our 2026 RoboCupJunior Rescue Line robot.</figcaption>
 </figure>
 <div class="case-role"><strong>My role</strong><p>Team lead for the 2026 Incheon build. I led hardware, electronics and CAD, designed the silicone wheels, and trained the detection model with the team. Tanash led programming.</p></div>
 <section class="article-section split">
-  <div class="copy"><h2>2025 · The EV3 robot</h2><p>The Singapore Open team paper describes a tracked EV3 build with Arduino for additional sensors and an OpenMV camera for the evacuation area. We later documented that generation in the team paper that won Best Team Description Paper at RoboCup Asia-Pacific in Abu Dhabi.</p><ul class="resources"><li><a href="https://2025.robocupap.org/wp-content/2025/Results/3.%20RCAP2025_Award_Junior_Rescue.pdf#page=2">Abu Dhabi award results</a></li></ul></div>
-  <figure class="media ">
-  <div class="image-frame"><img src="../../assets/robot-2025.webp" alt="System Override’s tracked EV3 robot beside the course." loading="lazy"></div>
-  <figcaption>The 2025 EV3-based build.</figcaption>
-</figure>
+  <div class="copy">
+    <h2>2025 · The EV3 robot</h2>
+    <p>The Singapore Open team paper describes a tracked EV3 build with an Arduino for extra sensors and an OpenMV camera for the evacuation area. We later documented that generation in the paper that won Best Team Description Paper at RoboCup Asia-Pacific in Abu Dhabi.</p>
+    <ul class="resources">
+      <li><a href="../../assets/records/system-override-2025-singapore.pdf">Singapore Open team paper (PDF)</a></li>
+      <li><a href="../../assets/records/system-override-2025-abu-dhabi.pdf">Abu Dhabi team paper (PDF)</a></li>
+      <li><a href="https://2025.robocupap.org/wp-content/2025/Results/3.%20RCAP2025_Award_Junior_Rescue.pdf#page=2">Abu Dhabi award results</a></li>
+    </ul>
+  </div>
+  <figure class="media">
+    <div class="image-frame"><img src="../../assets/workshop/ev3-robot-detail.webp" alt="Close-up of System Override’s tracked EV3 robot, showing its gears, wiring and rescue mechanism." loading="lazy"></div>
+    <figcaption>The 2025 EV3-based build.</figcaption>
+  </figure>
 </section>
+<div class="media-pair">
+  <figure class="media">
+    <div class="image-frame"><img src="../../assets/workshop/ev3-on-course.webp" alt="The tracked EV3 build on a black-line course." loading="lazy"></div>
+    <figcaption>Testing the EV3 robot on a Rescue Line course.</figcaption>
+  </figure>
+  <figure class="media contain">
+    <div class="image-frame"><img src="../../assets/workshop/ev3-brick-and-battery.webp" alt="Inside the EV3 brick, showing its electronics and battery pack." loading="lazy"></div>
+    <figcaption>We removed the EV3 casing and fitted a battery with a longer runtime.</figcaption>
+  </figure>
+</div>
 <section class="article-section split">
-  <div class="copy"><h2>2026 · The Incheon robot</h2><p>The two OpenMV cameras have different jobs. The downward-facing camera follows the line, while the front camera searches for rescue balls and evacuation zones. The Raspberry Pi Pico 2 W reads the distance, colour and orientation sensors.</p><p>For the front camera, our team trained a FOMO detection model in Edge Impulse on more than 2,000 labelled images, as reported in the Incheon team paper.</p><ul class="resources"><li><a href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#doc-tdp_pdf_optional">Incheon Team Description Paper</a></li><li><a href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#doc-poster">Incheon poster</a></li></ul></div>
+  <div class="copy"><h2>2026 · The Incheon robot</h2><p>The two OpenMV cameras have different jobs. The downward-facing camera follows the line, while the front camera searches for rescue balls and evacuation zones. The Raspberry Pi Pico 2 W reads the distance, colour and orientation sensors.</p><p>For the front camera, our team trained a FOMO detection model in Edge Impulse on more than 2,000 labelled images, as reported in the Incheon team paper.</p><ul class="resources"><li><a href="../../assets/records/system-override-2026-incheon.pdf">Incheon Team Description Paper (PDF)</a></li><li><a href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#doc-poster">Incheon poster</a></li></ul></div>
   <figure class="media contain">
   <div class="image-frame"><img src="../../assets/cad-2026.webp" alt="Fusion 360 view of the 2026 robot’s two-plate chassis, wheels and top handle." loading="lazy"></div>
   <figcaption>The chassis in Fusion 360.</figcaption>
 </figure>
 </section>
+<div class="media-pair">
+  <figure class="media contain">
+    <div class="image-frame"><img src="../../assets/workshop/system-override-cad-render.webp" alt="CAD render of the 2026 robot with its handle, chassis and two wheel pairs." loading="lazy"></div>
+    <figcaption>A render of the 2026 chassis and drivetrain.</figcaption>
+  </figure>
+  <figure class="media contain">
+    <div class="image-frame"><img src="../../assets/workshop/system-override-on-course.webp" alt="System Override’s 2026 robot on a RoboCupJunior Rescue Line course." loading="lazy"></div>
+    <figcaption>The assembled robot on the course in Incheon.</figcaption>
+  </figure>
+</div>
 <section class="article-section split" id="wheels">
   <div class="copy"><h2>How we made the wheels</h2><p>We cast the tyres in two-piece PLA moulds. The softer silicone gripped well but wore out quickly. The harder silicone lasted longer but lost grip. After testing mixes and tread shapes on ramps and speed bumps, we used the A1 design on the front and the A3 design on the rear.</p></div>
   <figure class="media contain">
@@ -54,9 +82,19 @@
   <figcaption>Wheel tests from the Incheon team paper.</figcaption>
 </figure>
 </section>
-<section class="article-section">
-  <div class="copy"><h2>The result in Incheon</h2><p>We qualified for the RoboCup world championship in January 2026. In Incheon we won the SuperTeam Challenge with Croatia’s NLO Rescue CRO Team and placed 15th in the separate Rescue Line results.</p><ul class="resources"><li><a href="https://rescue.rcj.cloud/events/2026/RoboCup2026/award">SuperTeam results</a></li><li><a href="../../documents/">Robots and team papers</a></li></ul></div>
-  
+<section class="article-section split">
+  <div class="copy">
+    <h2>The result in Incheon</h2>
+    <p>We qualified for the RoboCup world championship in January 2026. In Incheon we won the SuperTeam Challenge with Croatia’s NLO Rescue CRO Team and placed 15th in the individual Rescue Line results.</p>
+    <ul class="resources">
+      <li><a href="../../assets/records/incheon-2026-superteam.pdf">SuperTeam first-place certificate (PDF)</a></li>
+      <li><a href="https://rescue.rcj.cloud/events/2026/RoboCup2026/award">Official SuperTeam results</a></li>
+    </ul>
+  </div>
+  <figure class="media contain">
+    <div class="image-frame"><img src="../../assets/workshop/incheon-superteam-trophy.webp" alt="System Override’s robot beside the award at RoboCup 2026." loading="lazy"></div>
+    <figcaption>The robot and our SuperTeam award in Incheon.</figcaption>
+  </figure>
 </section>
 </article>
   </main>
