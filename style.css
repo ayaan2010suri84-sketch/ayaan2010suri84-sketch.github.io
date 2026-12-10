@@ -141,6 +141,25 @@ main:focus { outline: 0; }
   background: #151b25;
 }
 .media-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem; row-gap: 1.1rem; margin-top: 1.55rem; }
+.innovation-item {
+  margin-top: clamp(1.5rem, 4vw, 2.75rem);
+  padding-top: clamp(1.5rem, 4vw, 2.75rem);
+  border-top: 1px solid var(--rule);
+}
+.innovation-item h3 { margin-bottom: .75rem; }
+.chassis-photo .image-frame { aspect-ratio: 3 / 4; }
+.innovation-item .image-frame a { display: block; height: 100%; }
+.innovation-item .image-frame a:focus-visible { outline-offset: -.25rem; }
+.base-iterations { margin: 1.12rem 0 0; }
+.base-iterations > div {
+  display: grid;
+  grid-template-columns: 5.8rem minmax(0, 1fr);
+  gap: .7rem;
+  padding: .7rem 0;
+  border-top: 1px solid var(--rule);
+}
+.base-iterations dt { font-weight: 700; }
+.base-iterations dd { margin: 0; color: var(--muted); }
 .record-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));

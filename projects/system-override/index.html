@@ -26,40 +26,45 @@
   <a class="return" href="../../#projects">All projects</a>
   <header class="case-heading">
     <h1>System Override</h1><p class="case-summary">School robotics team founded in October 2024.</p>
-    <p class="case-intro">We build autonomous robots for RoboCupJunior Rescue Line.</p>
+    <p class="case-intro">We build robots that follow a marked course on their own, then locate and move rescue balls in the evacuation zone.</p>
   </header>
   <figure class="media feature contain">
   <div class="image-frame"><img src="../../assets/incheon-robot.webp" alt="The 2026 System Override robot with its front claws and silicone tyres." loading="lazy"></div>
   <figcaption>Our 2026 RoboCupJunior Rescue Line robot.</figcaption>
 </figure>
-<div class="case-role"><strong>My role</strong><p>Team lead for the 2026 Incheon build. I led hardware, electronics and CAD, designed the silicone wheels, and trained the detection model with the team. Tanash led programming.</p></div>
-<section class="article-section split">
+<div class="case-role"><strong>My role</strong><p>I captain System Override and lead hardware, electronics and CAD. For Incheon, I designed the robot in Fusion 360, developed its silicone wheels and trained the rescue-ball detection model with the team. Tanash led programming.</p></div>
+<section class="article-section">
   <div class="copy">
-    <h2>2025 · The EV3 robot</h2>
-    <p>The Singapore Open team paper describes a tracked EV3 build with an Arduino for extra sensors and an OpenMV camera for the evacuation area. We later documented that generation in the paper that won Best Team Description Paper at RoboCup Asia-Pacific in Abu Dhabi.</p>
+    <h2>2025 · The tracked EV3 robot</h2>
+    <p>At Singapore Open, the LEGO EV3 handled line following, an Arduino Nano added sensor inputs, and an OpenMV camera looked for rescue balls and drop-off zones. Tracks gave the robot grip on ramps, and a time-of-flight sensor helped it detect obstacles and find the evacuation zone walls.</p>
+    <p>By RoboCup Asia-Pacific in Abu Dhabi, the robot used two Arduino Nanos to bring more sensors into the system. Our Abu Dhabi report won Best Team Description Paper.</p>
     <ul class="resources">
       <li><a href="../../assets/records/system-override-2025-singapore.pdf">Singapore Open team paper (PDF)</a></li>
       <li><a href="../../assets/records/system-override-2025-abu-dhabi.pdf">Abu Dhabi team paper (PDF)</a></li>
       <li><a href="https://2025.robocupap.org/wp-content/2025/Results/3.%20RCAP2025_Award_Junior_Rescue.pdf#page=2">Abu Dhabi award results</a></li>
     </ul>
   </div>
-  <figure class="media">
-    <div class="image-frame"><img src="../../assets/workshop/ev3-robot-detail.webp" alt="Close-up of System Override’s tracked EV3 robot, showing its gears, wiring and rescue mechanism." loading="lazy"></div>
-    <figcaption>The 2025 EV3-based build.</figcaption>
-  </figure>
+  <div class="media-pair">
+    <figure class="media">
+      <div class="image-frame"><img src="../../assets/workshop/ev3-robot-detail.webp" alt="Close-up of System Override’s tracked EV3 robot, showing its gears, wiring and rescue mechanism." loading="lazy"></div>
+      <figcaption>The 2025 EV3-based build.</figcaption>
+    </figure>
+    <figure class="media">
+      <div class="image-frame"><img src="../../assets/workshop/ev3-on-course.webp" alt="The tracked EV3 build on a black-line course." loading="lazy"></div>
+      <figcaption>Testing the tracked robot on a Rescue Line course.</figcaption>
+    </figure>
+  </div>
 </section>
-<div class="media-pair">
-  <figure class="media">
-    <div class="image-frame"><img src="../../assets/workshop/ev3-on-course.webp" alt="The tracked EV3 build on a black-line course." loading="lazy"></div>
-    <figcaption>Testing the EV3 robot on a Rescue Line course.</figcaption>
-  </figure>
-  <figure class="media contain">
-    <div class="image-frame"><img src="../../assets/workshop/ev3-brick-and-battery.webp" alt="Inside the EV3 brick, showing its electronics and battery pack." loading="lazy"></div>
-    <figcaption>We removed the EV3 casing and fitted a battery with a longer runtime.</figcaption>
-  </figure>
-</div>
 <section class="article-section split">
-  <div class="copy"><h2>2026 · The Incheon robot</h2><p>The two OpenMV cameras have different jobs. The downward-facing camera follows the line, while the front camera searches for rescue balls and evacuation zones. The Raspberry Pi Pico 2 W reads the distance, colour and orientation sensors.</p><p>For the front camera, our team trained a FOMO detection model in Edge Impulse on more than 2,000 labelled images, as reported in the Incheon team paper.</p><ul class="resources"><li><a href="../../assets/records/system-override-2026-incheon.pdf">Incheon Team Description Paper (PDF)</a></li><li><a href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#doc-poster">Incheon poster</a></li></ul></div>
+  <div class="copy">
+    <h2>2026 · The Incheon robot</h2>
+    <p>For Incheon, we built an open-source robot around a 3D-printed chassis with four GA25 motors. A downward-facing OpenMV H7 Plus tracks the line from the middle of the chassis. The Raspberry Pi Pico 2 W reads the distance, colour and orientation sensors, giving the robot information about obstacles, ramps and the course.</p>
+    <p>A front-facing OpenMV H7 Plus locates rescue balls and drop-off zones. We trained its FOMO detection model in Edge Impulse on more than 2,000 manually labelled images for the build described in the Incheon paper. A conductivity sensor on the claw helps the robot distinguish live rescue balls during pickup.</p>
+    <ul class="resources">
+      <li><a href="../../assets/records/system-override-2026-incheon.pdf">Incheon Team Description Paper (PDF)</a></li>
+      <li><a href="https://robocup-junior.github.io/rcj-rescue-docs-site/2026/line/system-override/#doc-poster">Incheon poster</a></li>
+    </ul>
+  </div>
   <figure class="media contain">
   <div class="image-frame"><img src="../../assets/cad-2026.webp" alt="Fusion 360 view of the 2026 robot’s two-plate chassis, wheels and top handle." loading="lazy"></div>
   <figcaption>The chassis in Fusion 360.</figcaption>
@@ -75,12 +80,56 @@
     <figcaption>The assembled robot on the course in Incheon.</figcaption>
   </figure>
 </div>
-<section class="article-section split" id="wheels">
-  <div class="copy"><h2>How we made the wheels</h2><p>We cast the tyres in two-piece PLA moulds. The softer silicone gripped well but wore out quickly. The harder silicone lasted longer but lost grip. After testing mixes and tread shapes on ramps and speed bumps, we used the A1 design on the front and the A3 design on the rear.</p></div>
-  <figure class="media contain">
-  <div class="image-frame"><img src="../../assets/tread-tests.webp" alt="The test wheels arranged by tread pattern and labelled with letters and numbers." loading="lazy"></div>
-  <figcaption>Wheel tests from the Incheon team paper.</figcaption>
-</figure>
+<section class="article-section" id="innovation" aria-labelledby="innovation-title">
+  <h2 id="innovation-title">Innovation</h2>
+  <section class="innovation-item split" id="wheels">
+    <div class="copy">
+      <h3>Check out my design for silicone wheels</h3>
+      <p>I wanted tyres that could grip on ramps and flex over speed bumps. I designed different tread patterns and we cast the silicone tyres in two-piece, 3D-printed PLA moulds.</p>
+      <p>The softer LSR110 silicone wore through the treads within days. Harder LSR140 held up longer but gave less grip. We tried blends and tread shapes and settled on <strong>A1 treads at the front and A3 at the rear</strong> to balance grip and clearance.</p>
+      <ul class="resources project-resources">
+        <li><a href="../../assets/records/system-override-2026-incheon.pdf#page=4">Wheel tests in the Incheon paper (PDF)</a></li>
+      </ul>
+    </div>
+    <figure class="media contain">
+      <div class="image-frame"><img src="../../assets/tread-tests.webp" alt="Different silicone tyres arranged by tread pattern, including A1 and A3." loading="lazy"></div>
+      <figcaption>The tread patterns we tested before choosing the front and rear tyres.</figcaption>
+    </figure>
+  </section>
+  <section class="innovation-item split" id="chassis-bases">
+    <div class="copy">
+      <h3>Six chassis bases</h3>
+      <p>I designed the bases in Fusion 360. We tested motor placement, space for sensors and what the line-following camera could see.</p>
+      <dl class="base-iterations">
+        <div><dt>B3</dt><dd>Started with BO motors and a front cutout so the camera could see the line near the front axle.</dd></div>
+        <div><dt>A3</dt><dd>Switched to GA25 motors for more torque and enlarged the front cutout.</dd></div>
+        <div><dt>B2 and A2</dt><dd>Reworked both layouts to make room for more sensors.</dd></div>
+        <div><dt>B1</dt><dd>Added reflectance sensors to test combining their readings with the camera for line following.</dd></div>
+        <div><dt>A1</dt><dd>Moved the camera to the centre of the robot. This gave us the biggest improvement in line following, so we used it for Incheon.</dd></div>
+      </dl>
+      <ul class="resources project-resources">
+        <li><a href="../../assets/records/system-override-2026-incheon.pdf#page=4">Chassis comparison in the Incheon paper (PDF)</a></li>
+      </ul>
+    </div>
+    <figure class="media contain chassis-photo">
+      <div class="image-frame"><a href="../../assets/chassis-tests.webp"><img src="../../assets/chassis-tests.webp" width="720" height="960" alt="All six printed bases. The left column shows A1, A2 and A3. The right column shows B1, B2 and B3." loading="lazy"></a></div>
+      <figcaption>Six printed bases from the Incheon team paper. Columns mark A and B designs. Rows mark versions 1 to 3.</figcaption>
+    </figure>
+  </section>
+  <section class="innovation-item split" id="open-brick">
+    <div class="copy">
+      <h3>The open EV3 brick</h3>
+      <p>On the 2025 robot, we moved the EV3 menu buttons onto the handle so we could operate them with the robot assembled. For the Abu Dhabi build, we removed excess plastic from the EV3 brick and battery housing to make the robot smaller and lighter, and fitted a battery with a longer runtime.</p>
+      <p>The exposed switches were more vulnerable to shorts, a trade-off we noted in the Abu Dhabi paper.</p>
+      <ul class="resources project-resources">
+        <li><a href="../../assets/records/system-override-2025-abu-dhabi.pdf">Open-brick design in the Abu Dhabi paper (PDF)</a></li>
+      </ul>
+    </div>
+    <figure class="media contain">
+      <div class="image-frame"><a href="../../assets/workshop/ev3-brick-and-battery.webp"><img src="../../assets/workshop/ev3-brick-and-battery.webp" alt="The opened EV3 brick, its external button connections, and its battery pack." loading="lazy"></a></div>
+      <figcaption>The 2025 EV3 circuit board, button connections and battery pack.</figcaption>
+    </figure>
+  </section>
 </section>
 <section class="article-section split">
   <div class="copy">
